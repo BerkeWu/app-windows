@@ -28,12 +28,21 @@ if ($LASTEXITCODE -ne 0) { throw "核心测试失败" }
 $deploy = Join-Path $root "dist\app"
 if (Test-Path $deploy) { Remove-Item $deploy -Recurse -Force }
 New-Item -ItemType Directory -Path $deploy | Out-Null
-Copy-Item build\Release\plt_gui.exe $deploy
-Copy-Item build\Release\plt2pdf.exe $deploy
-if (Test-Path build\Release\pdfwm.exe) {
+# 各可执行文件由子模块生成，输出目录不同
+$guiExe  = "build\Release\plt_gui.exe"
+$p2pExe  = "build\plt2pdf-core\Release\plt2pdf.exe"
+$wmExe   = "build\watermark-core\Release\pdfwm.exe"
+foreach ($f in @($guiExe, $p2pExe)) {
+  if (-not (Test-Path $f)) { throw "缺少构建产物: $f" }
+}
+Copy-Item $guiExe $deploy
+Copy-Item $p2pExe $deploy
+if (Test-Path $wmExe) {
   # 去水印命令行 + QPDF 运行库（vcpkg 会把依赖 DLL 放在可执行文件旁边）
-  Copy-Item build\Release\pdfwm.exe $deploy
-  Get-ChildItem build\Release\*.dll | Where-Object { $_.Name -notmatch "^Qt" } | Copy-Item -Destination $deploy
+  Copy-Item $wmExe $deploy
+  Get-ChildItem build\Release\*.dll, build\watermark-core\Release\*.dll -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -notmatch "^Qt" } |
+    Copy-Item -Destination $deploy -Force
   Copy-Item packaging\watermark_drop.bat $deploy
 } else { Write-Warning "未编译 pdfwm（缺少 QPDF），安装包不含去水印功能" }
 & "$QtDir\bin\windeployqt.exe" --release --no-translations --no-opengl-sw (Join-Path $deploy "plt_gui.exe")
