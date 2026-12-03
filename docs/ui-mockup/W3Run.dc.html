@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>水印处理 运行与报告</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+.lb{font-size:12px;color:#51605C;font-weight:500}
+.nt{font-size:12px;color:#51605C;line-height:1.6}
+.bt{flex:1;height:36px;border-radius:8px;background:#fff;border:1px solid #CBD5D1;font-size:13px;color:#14201E;padding:0 8px}
+.pri{height:42px;border-radius:10px;border:0;background:#0B7A70;color:#fff;font-size:14px;font-weight:700}
+.rw{display:flex;gap:8px;align-items:center}
+.sp{height:32px;border:1px solid #CBD5D1;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:13px;box-sizing:border-box;background:#fff}
+.tab{flex:1;height:34px;border-radius:8px;font-size:13px;border:1px solid #CBD5D1;background:#fff}
+.tab.on{background:#E2F2EF;border:1.5px solid #0B7A70;color:#0B5E56;font-weight:700}
+.th{display:flex;align-items:center;height:38px;padding:0 16px;gap:12px;background:#FAFBFA;border-bottom:1px solid #E3E8E6;font-size:12px;color:#51605C}
+.tr{display:flex;align-items:center;height:48px;padding:0 16px;gap:12px;border-bottom:1px solid #EEF2F0;font-size:13px}
+.ck{width:16px;height:16px;accent-color:#0B7A70;flex:none}
+.tag{font-size:11px;border-radius:4px;padding:2px 8px;white-space:nowrap}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;display:flex;overflow:hidden;background:#F4F6F5;font-family:'Noto Sans SC',sans-serif;color:#14201E">
+  <dc-import name="Sidebar" active="wm" hint-size="232px,900px"></dc-import>
+  <div style="flex-grow:1;display:flex;flex-direction:column;min-width:0">
+    <dc-import name="TitleBar" crumb="水印处理" page="3 运行与报告" hint-size="1208px,40px"></dc-import>
+    <dc-import name="HeaderBar" mode="wm" step="3" title="运行与报告" sub="逐文件处理并核对线条数；可导出报告、转入 PLT→PDF 或直接加水印。" tag="5 个文件" hint-size="1208px,64px"></dc-import>
+        <div style="display:flex;flex-grow:1;min-height:0">
+      <div style="width:300px;box-sizing:border-box;background:#fff;border-right:1px solid #E3E8E6;padding:20px;display:flex;flex-direction:column;gap:10px">
+        <span class="lb">运行</span>
+        <button class="pri" style="height:44px">开始处理（5 个文件）</button>
+        <button class="bt" style="flex:none">取消</button>
+        <div style="height:22px;border-radius:6px;background:#E6EDFB;position:relative;overflow:hidden"><div style="width:48%;height:22px;background:#2563EB"></div><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;text-shadow:0 0 2px #1D3F94">48%</span></div>
+        <span class="nt">3 组中有 3 组已设置去除内容 · 输出到 D:\纸样\去水印<br>输出到：D:\纸样\去水印 · 文件名：原名_haoyang，不覆盖原件</span>
+        <div style="height:1px;background:#EEF2F0"></div>
+        <span class="lb">处理完成后</span>
+        <button class="bt" style="flex:none">导出报告（CSV）…</button>
+        <button class="bt" style="flex:none">打开输出文件夹</button>
+        <button class="bt" style="flex:none">转 PLT→PDF（Ctrl+Enter）</button>
+        <span class="nt">去字后的 PLT 可直接交给 PLT→PDF：1 个文件进单文件流程，多个进批量流程。</span>
+        <div style="border:1px solid #CFE3DF;background:#F1F8F6;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700">添加水印</span><span class="nt">给去好水印的 PDF 一键加上你自己的水印（矢量轮廓写入页面内容，WPS/Acrobat 的「删除水印」认不出）。</span>
+          <div class="rw"><button class="bt" style="background:#0B7A70;color:#fff;border-color:#0B7A70">添加水印（3 个）</button><button class="bt">水印设置…</button></div></div>
+        <div style="flex-grow:1"></div>
+        <button class="bt" style="flex:none;color:#B42318;border-color:#E8B4AE">清除队列</button>
+        <button class="bt" style="flex:none">← 上一步</button>
+      </div>
+      <div style="flex-grow:1;min-width:0;padding:24px 28px;display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:14px;font-weight:700">处理进度（逐文件，含线条总数校验）</span>
+        <div style="background:#fff;border:1px solid #DDE4E1;border-radius:12px;overflow:hidden"><div class="th"><span style="width:20px">#</span><span style="flex:1">文件</span><span style="width:240px">输出</span><span style="width:120px">状态</span><span style="width:270px">校验 / 备注</span></div><div class="tr" style="background:#fff"><span style="width:20px;color:#51605C">1</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">样例A_叠加对象水印.pdf</span><span style="width:240px;color:#51605C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">样例A_叠加对象水印_haoyang.pdf</span><span style="width:120px;font-weight:500;color:#0B5E56">✔ 已完成</span><span style="width:270px;color:#51605C;font-size:12px">线条数 2284 → 2284 ✓</span></div><div class="tr" style="background:#FAFBFA"><span style="width:20px;color:#51605C">2</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">样例C_斜铺文字水印.pdf</span><span style="width:240px;color:#51605C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">样例C_斜铺文字水印_haoyang.pdf</span><span style="width:120px;font-weight:500;color:#0B5E56">✔ 已完成</span><span style="width:270px;color:#51605C;font-size:12px">线条数 5120 → 5120 ✓</span></div><div class="tr" style="background:#fff"><span style="width:20px;color:#51605C">3</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">样例D_斜铺文字水印.pdf</span><span style="width:240px;color:#51605C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">样例D_斜铺文字水印_haoyang.pdf</span><span style="width:120px;font-weight:500;color:#1D3F94">▶ 处理中…</span><span style="width:270px;color:#51605C;font-size:12px">线条数 —</span></div><div class="tr" style="background:#FAFBFA"><span style="width:20px;color:#51605C">4</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">样例B_店铺信息栏.pdf</span><span style="width:240px;color:#51605C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">样例B_店铺信息栏_haoyang.pdf</span><span style="width:120px;font-weight:500;color:#8A4300">已完成 · 需确认</span><span style="width:270px;color:#51605C;font-size:12px">线条数 1840 → 1839 · 与配方不完全一致，建议抽检</span></div><div class="tr" style="background:#fff"><span style="width:20px;color:#51605C">5</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">小红叶_女装外套.plt</span><span style="width:240px;color:#51605C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">小红叶_女装外套_haoyang.plt</span><span style="width:120px;font-weight:500;color:#51605C">排队中</span><span style="width:270px;color:#51605C;font-size:12px">线条数 —</span></div><div class="tr" style="background:#FAFBFA"><span style="width:20px;color:#51605C">6</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">样例E_整页位图.pdf</span><span style="width:240px;color:#51605C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">—</span><span style="width:120px;font-weight:500;color:#51605C">已跳过</span><span style="width:270px;color:#51605C;font-size:12px">线条数 图片水印，无法安全去除</span></div></div>
+        <span style="font-size:13px;color:#51605C">成功 <b style="color:#0B7A70">2</b> · 需确认 <b style="color:#8A4300">1</b> · 失败 <b style="color:#B42318">0</b> · 跳过 1。每个文件处理后会重新核对线条总数，对不上的不输出。</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

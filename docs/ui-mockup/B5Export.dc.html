@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>批量 批量导出</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+.lb{font-size:12px;color:#51605C;font-weight:500}
+.nt{font-size:12px;color:#51605C;line-height:1.6}
+.bt{flex:1;height:36px;border-radius:8px;background:#fff;border:1px solid #CBD5D1;font-size:13px;color:#14201E}
+.rw{display:flex;gap:8px;align-items:center}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;display:flex;overflow:hidden;background:#F4F6F5;font-family:'Noto Sans SC',sans-serif;color:#14201E">
+  <dc-import name="Sidebar" active="plt2pdf" hint-size="232px,900px"></dc-import>
+  <div style="flex-grow:1;display:flex;flex-direction:column;min-width:0">
+    <dc-import name="TitleBar" crumb="PLT → PDF 排版" page="批量 · 批量导出" hint-size="1208px,40px"></dc-import>
+    <dc-import name="HeaderBar" mode="batch" step="5" title="批量导出" sub="每个文件独立输出一个 PDF。" tag="批量模式 · 5 个文件" hint-size="1208px,64px"></dc-import>
+    <div style="display:flex;flex-grow:1;min-height:0">
+      <div style="width:300px;box-sizing:border-box;background:#fff;border-right:1px solid #E3E8E6;padding:14px 20px;display:flex;flex-direction:column;gap:8px">
+        <span class="lb">输出位置</span>
+        <label class="rw" style="font-size:13px"><input type="radio" name="o" style="accent-color:#0B7A70">每个文件所在的文件夹</label>
+        <label class="rw" style="font-size:13px"><input type="radio" name="o" checked style="accent-color:#0B7A70">指定文件夹</label>
+        <button class="bt" style="flex:none">选择文件夹…</button>
+        <span style="font-size:12px;color:#14201E;word-break:break-all">D:\纸样\批量输出</span>
+        <span class="nt">每个文件输出一个 PDF，命名：原名_纸张方向.pdf；重名自动加 _2、_3，不会覆盖已有文件。</span>
+        <div class="rw"><span class="lb" style="flex:1">并发数</span><span style="width:84px;height:32px;box-sizing:border-box;border:1px solid #CBD5D1;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:13px"><span>2</span><span aria-hidden="true" style="color:#51605C;font-size:10px">⇅</span></span></div>
+        <span class="lb">导出摘要</span>
+        <span style="font-size:13px;line-height:1.7">共 <b>5</b> 个文件 · 76 页<br>纸张约 9.48 ㎡ · 预计约 12 秒</span>
+        <div style="height:22px;border-radius:6px;background:#E6EDFB;position:relative;overflow:hidden"><div style="width:62%;height:22px;background:#2563EB"></div><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;mix-blend-mode:normal;text-shadow:0 0 2px #1D3F94">62%</span></div>
+        <span class="nt">已用 7 秒 · 预计剩余约 4 秒</span>
+        <button style="height:42px;border-radius:10px;border:0;background:#0B7A70;color:#fff;font-size:14px;font-weight:700">开始导出</button>
+        <div class="rw"><button class="bt">暂停</button><button class="bt">取消</button></div>
+        <div class="rw"><button class="bt">打开输出文件夹</button><button class="bt">导出报告（CSV）</button></div>
+        <div class="rw"><button class="bt">仅重试失败项</button><button class="bt">返回逐一预览</button></div>
+        <span class="lb">水印</span>
+        <label class="rw" style="font-size:13px"><input type="checkbox" style="width:16px;height:16px;accent-color:#0B7A70">导出时添加水印（每个文件导出后直接加好）</label>
+        <div class="rw"><button class="bt">水印设置…</button><button class="bt">给导出的 PDF 添加水印</button></div>
+      </div>
+      <div style="flex-grow:1;min-width:0;padding:24px 28px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #DDE4E1;border-radius:10px;padding:8px 14px;font-size:13px"><span style="font-weight:700;white-space:nowrap">页眉文字</span><span style="flex:1;min-width:0;height:32px;box-sizing:border-box;border:1px solid #CBD5D1;border-radius:8px;display:flex;align-items:center;padding:0 10px">好样纸样plt转换器</span><button style="height:32px;padding:0 12px;border-radius:8px;background:#fff;border:1px solid #CBD5D1;font-size:13px">恢复默认</button><span style="font-size:12px;color:#51605C;white-space:nowrap">每页顶部居中 · 改一次长期有效</span></div>
+        <span style="font-size:14px;font-weight:700">导出进度</span>
+        <dc-import name="QueueTable" stage="export" hint-size="860px,350px"></dc-import>
+        <span style="font-size:13px;color:#51605C">成功 <b style="color:#0B7A70">3</b> · 失败 <b style="color:#B42318">0</b> · 跳过 0　共 76 页。PDF 为 1:1 实际尺寸，打印时请选择【实际大小 / 100%】，切勿选择【适应页面】。</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

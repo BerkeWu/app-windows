@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>批量 自动排版</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+.lb{font-size:12px;color:#51605C;font-weight:500}
+.nt{font-size:12px;color:#51605C;line-height:1.6}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;display:flex;overflow:hidden;background:#F4F6F5;font-family:'Noto Sans SC',sans-serif;color:#14201E">
+  <dc-import name="Sidebar" active="plt2pdf" hint-size="232px,900px"></dc-import>
+  <div style="flex-grow:1;display:flex;flex-direction:column;min-width:0">
+    <dc-import name="TitleBar" crumb="PLT → PDF 排版" page="批量 · 自动排版" hint-size="1208px,40px"></dc-import>
+    <dc-import name="HeaderBar" mode="batch" step="3" title="自动排版" sub="自动排版结果：每个文件的方向、页数。" tag="批量模式 · 5 个文件" hint-size="1208px,64px"></dc-import>
+    <div style="display:flex;flex-grow:1;min-height:0">
+      <div style="width:300px;box-sizing:border-box;background:#fff;border-right:1px solid #E3E8E6;padding:20px;display:flex;flex-direction:column;gap:12px">
+        <span class="lb">自动排版</span>
+        <span class="nt">对每个文件分别计算横向 / 竖向所需页数，自动选择最省纸的方向；图形位置按通用参数中的初始策略确定。</span>
+        <div style="height:22px;border-radius:6px;background:#0B7A70;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center">5 / 5 个文件</div>
+        <span style="font-size:13px;line-height:1.7">已完成自动排版：横向 <b>1</b> 个 · 竖向 <b>4</b> 个<br>其中 <b>2</b> 个文件有优化提示，可在逐一预览中处理。</span>
+        <button style="height:36px;border-radius:8px;background:#fff;border:1px solid #CBD5D1;font-size:13px;color:#14201E">重新计算</button>
+        <div style="flex-grow:1"></div>
+        <button style="height:44px;border-radius:10px;border:0;background:#0B7A70;color:#fff;font-size:15px;font-weight:700">下一步：逐一预览</button>
+        <button style="height:40px;border-radius:10px;background:#fff;border:1px solid #CBD5D1;font-size:14px;color:#14201E">上一步</button>
+      </div>
+      <div style="flex-grow:1;min-width:0;padding:24px 28px;display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:14px;font-weight:700">文件队列（5 / 上限 20）</span>
+        <dc-import name="QueueTable" stage="auto" hint-size="860px,350px"></dc-import>
+        <span style="font-size:12px;color:#51605C">共 5 个文件（上限 20）</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

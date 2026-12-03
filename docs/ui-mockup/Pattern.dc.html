@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>纸样示意</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position:relative;width:480px;height:560px;background:#fff;box-shadow:0 2px 12px rgba(20,32,30,.12);font-family:'Noto Sans SC',sans-serif">
+  <svg width="480" height="560" viewBox="0 0 480 560" fill="none" stroke="#0B5E56" stroke-width="1.8" aria-hidden="true">
+    <path d="M40 60L170 40Q215 70 225 120L240 330Q150 345 60 335L50 190Q42 120 40 60Z"/>
+    <path d="M52 78L165 60Q200 82 208 124L222 316Q150 328 72 320L64 190Q56 128 52 78Z" stroke-dasharray="5 4" stroke-width="1.2"/>
+    <path d="M270 50L400 70Q420 150 410 330Q330 345 262 335Q272 200 270 50Z"/>
+    <path d="M282 70L390 86Q406 152 398 316Q330 328 274 320Q284 200 282 70Z" stroke-dasharray="5 4" stroke-width="1.2"/>
+    <path d="M60 380Q160 360 240 385L220 520Q140 535 80 520Z"/>
+    <path d="M280 400L420 380L430 410L290 440Z"/>
+    <path d="M130 90V300M120 300l10 12 10-12M330 100V300M320 300l10 12 10-12M140 440V500" stroke-width="1"/>
+    <circle cx="150" cy="210" r="4"/><circle cx="340" cy="220" r="4"/>
+  </svg>
+  <sc-if value="{{ grid }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))">
+      <sc-for list="{{cells}}" as="c" hint-placeholder-count="16">
+        <div style="border:1px dashed #2563EB;box-sizing:border-box;padding:4px 6px;font-size:12px;font-weight:700;color:#1D3F94;background:{{c.bg}}">{{c.label}}</div>
+      </sc-for>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"grid":{"editor":"boolean","default":true},"$preview":{"width":480,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const cells = []; for (let r = 1; r <= 4; r++) for (let c = 1; c <= 4; c++) cells.push({ label: r + '-' + c, bg: (r + c) % 2 ? 'rgba(37,99,235,.04)' : 'transparent' });
+    return { grid: this.props.grid ?? true, cells };
+  }
+}
+</script>
+</body>
+</html>

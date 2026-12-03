@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>页头与步骤条</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:1208px;height:64px;box-sizing:border-box;padding:0 28px;display:flex;align-items:center;gap:16px;background:#fff;border-bottom:1px solid #E3E8E6;font-family:'Noto Sans SC',sans-serif;color:#14201E">
+  <div style="display:flex;flex-direction:column;min-width:0"><span style="font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{title}}</span><span style="font-size:12px;color:#51605C">{{sub}}</span></div>
+  <div style="flex-grow:1"></div>
+  <sc-if value="{{ hasTag }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;background:#E2F2EF;color:#0B5E56;border-radius:6px;padding:4px 10px;font-weight:500;white-space:nowrap">{{tag}}</span></sc-if>
+  <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+    <sc-for list="{{items}}" as="i" hint-placeholder-count="3">
+      <div style="display:flex;align-items:center;gap:10px"><span style="display:flex;align-items:center;gap:6px;white-space:nowrap;font-weight:{{i.fw}};color:{{i.fg}}"><span style="width:22px;height:22px;border-radius:11px;box-sizing:border-box;font-size:12px;display:flex;align-items:center;justify-content:center;background:{{i.cbg}};color:{{i.cfg}};border:1px solid {{i.cbd}}">{{i.n}}</span>{{i.label}}</span><span style="width:{{i.lw}};height:1px;background:{{i.line}}"></span></div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","default":"single","options":["entry","single","batch","pdf","wm","stamp"]},"step":{"editor":"int","default":1,"min":1,"max":5},"$preview":{"width":1208,"height":64}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mode = this.props.mode ?? 'single', step = +(this.props.step ?? 1);
+    const L = { entry: [], single: ['导入', '排版设置', '预览导出'], batch: ['添加文件', '通用参数', '自动排版', '逐一预览', '批量导出'], pdf: ['导入识别', '拼接核对', '导出 PLT'], wm: ['添加文件', '审阅与配方', '运行与报告'], stamp: [] }[mode];
+    const items = L.map((label, k) => { const n = k + 1, done = n < step, cur = n === step, last = n === L.length;
+      return { n: done ? '✓' : n, label, fw: cur ? '700' : '400', fg: cur ? '#14201E' : '#51605C', cbg: done ? '#0B7A70' : cur ? '#14201E' : '#fff', cfg: done || cur ? '#fff' : '#51605C', cbd: done || cur ? 'transparent' : '#9FB2AD', lw: last ? '0px' : '28px', line: done ? '#0B7A70' : '#CBD5D1' }; });
+    return { title: this.props.title ?? '', sub: this.props.sub ?? '', tag: this.props.tag ?? '', hasTag: !!this.props.tag, items };
+  }
+}
+</script>
+</body>
+</html>

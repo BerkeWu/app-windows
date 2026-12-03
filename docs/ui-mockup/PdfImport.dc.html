@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>PDF 转 PLT 导入识别</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;border:0;cursor:pointer}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;display:flex;overflow:hidden;background:#F4F6F5;font-family:'Noto Sans SC',sans-serif;color:#14201E">
+  <dc-import name="Sidebar" active="pdf2plt" hint-size="232px,900px"></dc-import>
+  <div style="flex-grow:1;display:flex;flex-direction:column;min-width:0">
+    <dc-import name="TitleBar" crumb="PDF → PLT 还原" page="导入识别" hint-size="1208px,40px"></dc-import>
+    <div style="height:64px;box-sizing:border-box;padding:0 28px;display:flex;align-items:center;gap:16px;background:#fff;border-bottom:1px solid #E3E8E6">
+      <div style="display:flex;flex-direction:column;min-width:0"><span style="font-size:15px;font-weight:700">导入 PDF 并识别页面排布</span><span style="font-size:12px;color:#51605C">拼接打印的纸样 PDF，将按页面编号拼回完整纸样</span></div>
+      <div style="flex-grow:1"></div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+        <span style="display:flex;align-items:center;gap:6px;font-weight:700"><span style="width:22px;height:22px;border-radius:11px;background:#14201E;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center">1</span>导入识别</span>
+        <span style="width:28px;height:1px;background:#CBD5D1"></span>
+        <span style="display:flex;align-items:center;gap:6px;color:#51605C"><span style="width:22px;height:22px;border-radius:11px;border:1px solid #9FB2AD;font-size:12px;display:flex;align-items:center;justify-content:center">2</span>拼接核对</span>
+        <span style="width:28px;height:1px;background:#CBD5D1"></span>
+        <span style="display:flex;align-items:center;gap:6px;color:#51605C"><span style="width:22px;height:22px;border-radius:11px;border:1px solid #9FB2AD;font-size:12px;display:flex;align-items:center;justify-content:center">3</span>导出 PLT</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-grow:1;min-height:0">
+      <div style="width:360px;box-sizing:border-box;background:#fff;border-right:1px solid #E3E8E6;padding:20px;display:flex;flex-direction:column;gap:16px">
+        <div style="border:1px solid #DDE4E1;border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center">
+          <div style="width:40px;height:48px;border-radius:6px;background:#FDECEC;color:#B42318;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">PDF</div>
+          <div style="display:flex;flex-direction:column;min-width:0;flex:1"><span style="font-size:13px;font-weight:500;line-height:1.4">好样纸样_女士休闲外套_M码_纸宽120_A4横.pdf</span><span style="font-size:12px;color:#51605C">11 页 · 渲染精度 150 dpi</span></div>
+          <button style="height:30px;padding:0 10px;border-radius:6px;background:#fff;border:1px solid #CBD5D1;font-size:12px;flex:none">更换</button>
+        </div>
+        <div style="background:#E2F2EF;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px"><span style="width:20px;height:20px;border-radius:10px;background:#0B7A70;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center">✓</span><span style="font-size:14px;font-weight:700;color:#0B5E56">已识别“行-列”页码</span></div>
+          <span style="font-size:13px;color:#2E4A45;line-height:1.7">按页面上的编号自动排布：<b>3 行 × 4 列</b>。有 <b>3 处空白页</b>，是因为这些行的页数少于最长的一行，系统已自动补齐。</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0;font-size:13px">
+          <div style="display:flex;justify-content:space-between;height:36px;align-items:center;border-bottom:1px solid #EEF2F0"><span style="color:#51605C">参与拼接</span><span style="font-weight:500">9 页</span></div>
+          <div style="display:flex;justify-content:space-between;height:36px;align-items:center;border-bottom:1px solid #EEF2F0"><span style="color:#51605C">自动排除</span><span style="font-weight:500">封面 1 页 · 总览 1 页</span></div>
+          <div style="display:flex;justify-content:space-between;height:36px;align-items:center"><span style="color:#51605C">页面方向</span><span style="font-weight:500">A4 横向</span></div>
+        </div>
+        <div style="border:1px solid #DDE4E1;border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center">
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:500">保留页面全部内容</span><span style="font-size:12px;color:#51605C;line-height:1.5">不清理页码、边框、测试框等，原样拼接。线条会更多。</span></div>
+          <span style="width:38px;height:22px;border-radius:11px;position:relative;background:#B8C4C0;flex:none"><span style="position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:8px;background:#fff"></span></span>
+        </div>
+        <div style="flex-grow:1"></div>
+        <button style="height:44px;border-radius:10px;background:#0B7A70;color:#fff;font-size:15px;font-weight:700">开始拼接</button>
+      </div>
+      <div style="flex-grow:1;min-width:0;padding:24px 28px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:10px"><span style="font-size:14px;font-weight:700">页面排布</span><span style="font-size:12px;color:#51605C">与纸样上的“行-列”编号一一对应</span><div style="flex-grow:1"></div>
+          <span style="font-size:12px;background:#EEF2F0;color:#51605C;border-radius:6px;padding:3px 8px">封面 · 已排除</span><span style="font-size:12px;background:#EEF2F0;color:#51605C;border-radius:6px;padding:3px 8px">总览页 · 已排除</span></div>
+        <div style="background:#E9EEEC;border-radius:14px;padding:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-content:start;flex-grow:1">
+          <sc-for list="{{cells}}" as="c" hint-placeholder-count="12">
+            <div style="height:150px;box-sizing:border-box;border-radius:8px;position:relative;display:flex;align-items:center;justify-content:center;background:{{c.bg}};border:{{c.border}}">
+              <sc-if value="{{ c.real }}" hint-placeholder-val="{{ true }}"><svg width="120" height="76" viewBox="0 0 120 76" fill="none" stroke="#0B5E56" stroke-width="1.3" aria-hidden="true"><path d="{{c.d}}"/><path d="M6 6H114V70H6Z" stroke="#9FB2AD" stroke-dasharray="3 3" stroke-width="1"/></svg></sc-if>
+              <sc-if value="{{ c.blank }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#51605C;font-size:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#51605C" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>空白页 · 系统补齐</div></sc-if>
+              <span style="position:absolute;left:8px;top:8px;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;background:{{c.tag}};color:{{c.tagFg}}">{{c.label}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <span style="font-size:12px;color:#51605C">空白页由系统按最长行自动补齐，不可手动增删，避免拼接错位。</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ds = ['M12 60L40 14L90 10L108 40L80 66Z', 'M8 20Q50 -4 112 24L100 66L20 68Z', 'M14 14H70L106 40L60 66L18 56Z', 'M10 40Q40 8 110 16L98 62Q50 74 10 40Z', 'M20 66L30 14L100 20L108 62Z', 'M10 30L60 8L110 30L84 66L30 62Z', 'M14 60Q30 10 90 12L106 56Z', 'M12 14H108L96 64H24Z', 'M16 62L26 20Q70 0 104 26L96 66Z'];
+    const blanks = [7, 10, 11], cells = []; let k = 0;
+    for (let r = 1; r <= 3; r++) for (let c = 1; c <= 4; c++) { const i = (r - 1) * 4 + (c - 1), label = r + '-' + c;
+      if (blanks.includes(i)) cells.push({ label, real: false, blank: true, bg: 'transparent', border: '1.5px dashed #9FB2AD', tag: '#DDE4E1', tagFg: '#51605C', d: '' });
+      else cells.push({ label, real: true, blank: false, bg: '#fff', border: '1px solid #CBD5D1', tag: '#0B7A70', tagFg: '#fff', d: ds[k++ % ds.length] }); }
+    return { cells };
+  }
+}
+</script>
+</body>
+</html>

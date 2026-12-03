@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>窗口标题栏</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;border:0;cursor:pointer;background:transparent}
+</style>
+</helmet>
+<div style="width:1208px;height:40px;box-sizing:border-box;display:flex;align-items:center;background:#F4F6F5;font-family:'Noto Sans SC',sans-serif;padding-left:28px;border-bottom:1px solid #E3E8E6">
+  <span style="font-size:13px;color:#51605C">{{crumb}}</span>
+  <span style="font-size:13px;color:#51605C;margin:0 8px">/</span>
+  <span style="font-size:13px;color:#14201E;font-weight:500">{{page}}</span>
+  <div style="flex-grow:1"></div>
+  <button aria-label="最小化" style="width:46px;height:40px;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10" stroke="#14201E" stroke-width="1.2"/></svg></button>
+  <button aria-label="最大化" style="width:46px;height:40px;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="#14201E" stroke-width="1.2"/></svg></button>
+  <button aria-label="关闭" style="width:46px;height:40px;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="#14201E" stroke-width="1.2"/></svg></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"crumb":{"editor":null,"default":"工作台"},"page":{"editor":null,"default":"概览"},"$preview":{"width":1208,"height":40}}'>
+class Component extends DCLogic {
+  renderVals() { return { crumb: this.props.crumb ?? '工作台', page: this.props.page ?? '概览' }; }
+}
+</script>
+</body>
+</html>

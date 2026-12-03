@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>PDF 转 PLT 拼接核对</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;border:0;cursor:pointer}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;display:flex;overflow:hidden;background:#F4F6F5;font-family:'Noto Sans SC',sans-serif;color:#14201E">
+  <dc-import name="Sidebar" active="pdf2plt" hint-size="232px,900px"></dc-import>
+  <div style="flex-grow:1;display:flex;flex-direction:column;min-width:0">
+    <dc-import name="TitleBar" crumb="PDF → PLT 还原" page="拼接核对" hint-size="1208px,40px"></dc-import>
+    <div style="height:64px;box-sizing:border-box;padding:0 28px;display:flex;align-items:center;gap:16px;background:#fff;border-bottom:1px solid #E3E8E6">
+      <div style="display:flex;flex-direction:column;min-width:0"><span style="font-size:15px;font-weight:700">好样纸样_女士休闲外套_M码_纸宽120_A4横.pdf</span><span style="font-size:12px;color:#51605C">9 页 · 3 行 × 4 列 · 已自动拼接</span></div>
+      <div style="flex-grow:1"></div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+        <span style="display:flex;align-items:center;gap:6px;color:#51605C"><span style="width:22px;height:22px;border-radius:11px;background:#0B7A70;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center">✓</span>导入识别</span>
+        <span style="width:28px;height:1px;background:#0B7A70"></span>
+        <span style="display:flex;align-items:center;gap:6px;font-weight:700"><span style="width:22px;height:22px;border-radius:11px;background:#14201E;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center">2</span>拼接核对</span>
+        <span style="width:28px;height:1px;background:#CBD5D1"></span>
+        <span style="display:flex;align-items:center;gap:6px;color:#51605C"><span style="width:22px;height:22px;border-radius:11px;border:1px solid #9FB2AD;font-size:12px;display:flex;align-items:center;justify-content:center">3</span>导出 PLT</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-grow:1;min-height:0">
+      <div style="flex-grow:1;position:relative;background:#E9EEEC;display:flex;align-items:center;justify-content:center;min-width:0">
+        <div style="position:relative;width:560px;height:640px;background:#fff;box-shadow:0 2px 12px rgba(20,32,30,.12)">
+          <svg width="560" height="640" viewBox="0 0 560 640" fill="none" stroke="#0B5E56" stroke-width="1.8" aria-hidden="true">
+            <path d="M50 70L200 46Q250 80 262 138L280 380Q175 396 70 386L58 218Q50 140 50 70Z"/>
+            <path d="M64 90L194 68Q236 94 246 142L262 362Q175 376 84 368L74 220Q66 150 64 90Z" stroke-dasharray="5 4" stroke-width="1.2"/>
+            <path d="M310 58L462 80Q484 170 472 380Q388 398 302 386Q314 230 310 58Z"/>
+            <path d="M70 436Q185 414 280 442L254 596Q160 612 92 596Z"/>
+            <path d="M322 460L486 436L498 470L334 504Z"/>
+            <path d="M150 100V340M140 340l10 12 10-12M390 110V350M380 350l10 12 10-12M160 500V570" stroke-width="1"/>
+            <circle cx="170" cy="240" r="4"/><circle cx="394" cy="250" r="4"/>
+          </svg>
+          <div style="position:absolute;left:260px;top:0;width:40px;height:640px;background:rgba(11,122,112,.14);border-left:1px dashed #0B7A70;border-right:1px dashed #0B7A70"></div>
+          <div style="position:absolute;left:0;top:300px;width:560px;height:40px;background:rgba(11,122,112,.14);border-top:1px dashed #0B7A70;border-bottom:1px dashed #0B7A70"></div>
+          <div style="position:absolute;left:260px;top:300px;width:40px;height:40px;background:rgba(11,122,112,.18)"></div>
+        </div>
+        <div style="position:absolute;left:20px;top:16px;display:flex;background:#fff;border:1px solid #DDE4E1;border-radius:8px;padding:3px"><button style="height:28px;padding:0 14px;border-radius:6px;background:#0B7A70;color:#fff;font-size:13px;font-weight:700">清理后</button><button style="height:28px;padding:0 14px;border-radius:6px;background:transparent;color:#51605C;font-size:13px">清理前</button><button style="height:28px;padding:0 14px;border-radius:6px;background:transparent;color:#51605C;font-size:13px">对照原 PLT</button></div>
+        <div style="position:absolute;right:20px;top:16px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #DDE4E1;border-radius:8px;padding:4px 6px;font-size:13px"><span style="display:flex;align-items:center;gap:6px;padding:0 6px"><span style="width:10px;height:10px;background:rgba(11,122,112,.35);border:1px dashed #0B7A70"></span>重叠区</span><button style="height:28px;padding:0 10px;border-radius:6px;background:transparent;color:#0B7A70;font-weight:500">适应窗口</button><span style="color:#51605C;padding-right:6px">62%</span></div>
+        <div style="position:absolute;left:20px;bottom:20px;background:#fff;border:1px solid #CFE3DF;border-radius:10px;padding:10px 14px;font-size:13px;color:#0B5E56;line-height:1.6">成品尺寸 <b>271 × 1169 mm</b> · 拼接置信度 <b>高</b></div>
+      </div>
+      <div style="width:340px;box-sizing:border-box;background:#fff;border-left:1px solid #E3E8E6;padding:20px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;color:#51605C;font-weight:500">重叠区</span>
+          <div style="display:flex;background:#EEF2F0;border-radius:8px;padding:3px"><button style="flex:1.6;height:30px;border-radius:6px;background:#fff;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.12)">自动 · 11.8 mm</button><button style="flex:1;height:30px;border-radius:6px;background:transparent;font-size:13px;color:#51605C">5 mm</button><button style="flex:1;height:30px;border-radius:6px;background:transparent;font-size:13px;color:#51605C">10 mm</button></div>
+          <span style="font-size:12px;color:#51605C;line-height:1.6">已用页面上的框线、编号和纸样线一起对位。</span></div>
+        <div style="height:1px;background:#EEF2F0"></div>
+        <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:700">输出时清理</span><span style="font-size:12px;color:#51605C;line-height:1.6">只清理“每页重复、位置固定”的内容，纸样自身的线不会被动。</span></div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{items}}" as="i" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;gap:10px;min-height:48px;border-top:1px solid #EEF2F0"><div style="flex:1;display:flex;flex-direction:column"><span style="font-size:13px;font-weight:500">{{i.name}}</span><span style="font-size:12px;color:#51605C">{{i.n}}</span></div><span style="width:38px;height:22px;border-radius:11px;position:relative;background:#0B7A70;flex:none"><span style="position:absolute;top:3px;left:19px;width:16px;height:16px;border-radius:8px;background:#fff"></span></span></div>
+          </sc-for>
+        </div>
+        <div style="background:#FFF6E8;border-radius:10px;padding:10px 12px;font-size:12px;color:#7A4100;line-height:1.6">如果发现纸样线被清掉，可关闭对应项，或在下方选择“保留页面全部内容”。</div>
+        <div style="flex-grow:1"></div>
+        <div style="display:flex;align-items:center;gap:12px"><div style="flex:1;display:flex;flex-direction:column"><span style="font-size:13px;font-weight:500">保留页面全部内容</span><span style="font-size:12px;color:#51605C">原样拼接，不做任何清理</span></div><span style="width:38px;height:22px;border-radius:11px;position:relative;background:#B8C4C0;flex:none"><span style="position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:8px;background:#fff"></span></span></div>
+        <button style="height:44px;border-radius:10px;background:#0B7A70;color:#fff;font-size:15px;font-weight:700">下一步：导出 PLT</button>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { items: [
+      { name: '页码框', n: '每页 1 个 · 共 9 个' },
+      { name: '纸张边框与虚线框', n: '每页 1 组 · 共 9 组（框上的纸样线会保留）' },
+      { name: '5 cm 测试框', n: '仅第 1 页 · 共 1 个' },
+      { name: '页码卡片 / 水印卡片', n: '每页 1 张 · 共 9 张' },
+      { name: '黄色定位标记', n: '共 4 个' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

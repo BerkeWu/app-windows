@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>水印设置表单</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+.lb{font-size:12px;color:#51605C;font-weight:500}
+.nt{font-size:12px;color:#51605C;line-height:1.6}
+.bt{flex:1;height:36px;border-radius:8px;background:#fff;border:1px solid #CBD5D1;font-size:13px;color:#14201E;padding:0 8px}
+.pri{height:42px;border-radius:10px;border:0;background:#0B7A70;color:#fff;font-size:14px;font-weight:700}
+.rw{display:flex;gap:8px;align-items:center}
+.sp{height:32px;border:1px solid #CBD5D1;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:13px;box-sizing:border-box;background:#fff}
+.tab{flex:1;height:34px;border-radius:8px;font-size:13px;border:1px solid #CBD5D1;background:#fff}
+.tab.on{background:#E2F2EF;border:1.5px solid #0B7A70;color:#0B5E56;font-weight:700}
+.th{display:flex;align-items:center;height:38px;padding:0 16px;gap:12px;background:#FAFBFA;border-bottom:1px solid #E3E8E6;font-size:12px;color:#51605C}
+.tr{display:flex;align-items:center;height:48px;padding:0 16px;gap:12px;border-bottom:1px solid #EEF2F0;font-size:13px}
+.ck{width:16px;height:16px;accent-color:#0B7A70;flex:none}
+.tag{font-size:11px;border-radius:4px;padding:2px 8px;white-space:nowrap}
+</style>
+</helmet>
+<div style="width:380px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;font-family:'Noto Sans SC',sans-serif;color:#14201E">
+  <div style="display:flex;flex-direction:column;gap:6px"><span class="lb">水印文字（可多行）</span><div style="height:76px;box-sizing:border-box;border:1px solid #CBD5D1;border-radius:8px;background:#fff;padding:8px 10px;font-size:13px;line-height:1.6">好样纸样<br>微信 xxxx</div></div>
+  <div class="rw"><span class="lb" style="width:78px">字体</span><span class="sp" style="flex:1"><span>微软雅黑</span><span aria-hidden="true">▾</span></span></div>
+  <div class="rw"><span class="lb" style="width:78px">字号</span><span class="sp" style="flex:1"><span>18 pt</span><span aria-hidden="true" style="color:#51605C;font-size:10px">⇅</span></span></div>
+  <div class="rw"><span class="lb" style="width:78px">颜色</span><span style="flex:1;height:32px;border-radius:8px;border:1px solid #CBD5D1;background:#D64054"></span></div>
+  <div class="rw"><span class="lb" style="width:78px">不透明度</span><span class="sp" style="flex:1"><span>25 %</span><span aria-hidden="true" style="color:#51605C;font-size:10px">⇅</span></span></div>
+  <div class="rw"><span class="lb" style="width:78px">角度</span><span class="sp" style="flex:1"><span>30°</span><span aria-hidden="true" style="color:#51605C;font-size:10px">⇅</span></span></div>
+  <div class="rw"><span class="lb" style="width:78px">密度预设</span><button class="bt" style="flex:none;width:44px;padding:0">稀</button><button class="bt on" style="flex:none;width:44px;padding:0;background:#E2F2EF;border:1.5px solid #0B7A70;color:#0B5E56;font-weight:700">中</button><button class="bt" style="flex:none;width:44px;padding:0">密</button></div>
+  <div class="rw"><span class="lb" style="width:78px">横向间距</span><span class="sp" style="flex:1"><span>25 mm</span><span aria-hidden="true" style="color:#51605C;font-size:10px">⇅</span></span></div>
+  <div class="rw"><span class="lb" style="width:78px">纵向间距</span><span class="sp" style="flex:1"><span>25 mm</span><span aria-hidden="true" style="color:#51605C;font-size:10px">⇅</span></span></div>
+  <div class="rw"><span class="lb" style="width:78px">输出文件名后缀</span><span class="sp" style="flex:1"><span>_水印</span></span></div>
+  <span class="nt" style="margin-top:-6px">留空 = 直接覆盖原文件。</span>
+  <div style="height:200px;border:1px solid #DDE4E1;border-radius:8px;background:#FAFBFA;position:relative;overflow:hidden">
+    <svg width="378" height="198" viewBox="0 0 378 198" aria-hidden="true"><path d="M60 150L110 40L250 28L320 100L270 170Z" fill="none" stroke="#14201E" stroke-width="1.4"/><path d="M140 160L170 70L260 62" fill="none" stroke="#14201E" stroke-width="1.4"/>
+    <g fill="#D64054" fill-opacity=".28" font-size="15" font-family="Noto Sans SC" font-weight="700"><text transform="translate(18 60) rotate(-30)">好样纸样</text><text transform="translate(150 90) rotate(-30)">好样纸样</text><text transform="translate(262 120) rotate(-30)">好样纸样</text><text transform="translate(40 180) rotate(-30)">好样纸样</text><text transform="translate(190 190) rotate(-30)">好样纸样</text><text transform="translate(280 60) rotate(-30)">好样纸样</text></g></svg>
+    <span style="position:absolute;left:8px;top:6px;font-size:11px;color:#51605C">实时预览（正片叠底，线条仍清晰）</span></div>
+</div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":380,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

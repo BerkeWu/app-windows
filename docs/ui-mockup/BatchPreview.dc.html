@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>逐一预览主体</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+.lb{font-size:12px;color:#51605C;font-weight:500}
+.nt{font-size:12px;color:#51605C;line-height:1.6}
+.bt{flex:1;height:34px;border-radius:8px;background:#fff;border:1px solid #CBD5D1;font-size:13px;color:#14201E;padding:0 6px}
+.sc{display:flex;flex-direction:column;gap:8px}
+.rw{display:flex;gap:8px;align-items:center}
+</style>
+</helmet>
+<div style="width:1208px;height:796px;display:flex;flex-direction:column;font-family:'Noto Sans SC',sans-serif;color:#14201E;background:#F4F6F5">
+  <div style="display:flex;flex-grow:1;min-height:0">
+    <div style="width:230px;flex:none;box-sizing:border-box;background:#fff;border-right:1px solid #E3E8E6;padding:16px 14px;display:flex;flex-direction:column;gap:10px">
+      <span class="lb">文件队列（<b>3</b> / 上限 <b>20</b>）</span>
+      <div class="rw" style="height:34px;border:1px solid #CBD5D1;border-radius:8px;padding:0 12px;font-size:13px;justify-content:space-between"><span>全部文件</span><span aria-hidden="true">▾</span></div>
+      <sc-for list="{{files}}" as="f" hint-placeholder-count="3">
+        <div style="border:{{f.bd}};background:{{f.bg}};border-radius:10px;padding:8px;display:flex;gap:8px;align-items:center"><span style="width:44px;height:52px;flex:none;border:1px solid #DDE4E1;border-radius:4px;background:#FAFBFA;display:flex;align-items:center;justify-content:center"><svg width="34" height="40" viewBox="0 0 90 54" fill="none" stroke="#0B5E56" stroke-width="2.4" aria-hidden="true"><path d="{{f.d}}"/></svg></span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:12px;font-weight:500;line-height:1.4;word-break:break-all">{{f.name}}</span><span style="font-size:11px;color:#51605C">{{f.meta}}</span><span style="font-size:11px;color:#51605C">○ 待确认</span></div></div>
+      </sc-for>
+    </div>
+    <div style="flex-grow:1;min-width:0;display:flex;flex-direction:column">
+      <div style="height:44px;flex:none;box-sizing:border-box;padding:0 20px;display:flex;align-items:center;gap:10px;font-size:13px;border-bottom:1px solid #E3E8E6;background:#fff"><b>2401_儿童风衣外套-110cm.plt</b><span style="color:#51605C">1351.0 × 1160.1 mm · 线条 1238 条</span><div style="flex-grow:1"></div><button style="height:28px;padding:0 10px;border-radius:6px;background:transparent;border:0;color:#0B7A70;font-weight:500">适应窗口</button><button style="height:28px;padding:0 10px;border-radius:6px;background:transparent;border:0;color:#14201E">100%</button></div>
+      <div style="flex-grow:1;position:relative;background:#E9EEEC;display:flex;align-items:center;justify-content:center;overflow:hidden">
+        <div style="transform:scale(.86)"><dc-import name="Pattern" grid="{{ true }}" hint-size="480px,560px"></dc-import></div>
+        <div style="position:absolute;left:16px;bottom:16px;background:#fff;border:1px solid #CFE3DF;border-radius:10px;padding:8px 12px;font-size:12px;color:#0B5E56;line-height:1.6;max-width:360px">共 <b>15 页</b>（5×3）· 另含拼接效果图 1 页<br><span style="color:#8A4300">⚠ 校准框四个角均与图形冲突，已画在右下角，请留意。</span></div>
+      </div>
+      <div style="height:116px;flex:none;box-sizing:border-box;background:#fff;border-top:1px solid #E3E8E6;padding:10px 16px;display:flex;gap:10px;overflow:hidden">
+        <sc-for list="{{thumbs}}" as="t" hint-placeholder-count="5">
+          <div style="width:96px;flex:none;display:flex;flex-direction:column;gap:4px;align-items:center"><div style="width:96px;height:68px;border:1px solid #DDE4E1;border-radius:6px;background:#FAFBFA;display:flex;align-items:center;justify-content:center"><svg width="72" height="50" viewBox="0 0 90 54" fill="none" stroke="#0B5E56" stroke-width="1.6" aria-hidden="true"><path d="{{t.d}}"/></svg></div><span style="font-size:11px;color:#51605C;white-space:nowrap">{{t.label}}</span></div>
+        </sc-for>
+        <span style="flex:1;min-width:90px;font-size:11px;color:#51605C;line-height:1.5;align-self:center;padding-left:6px">打印时请选择「实际大小 / 100%」，勿选「适应页面」。</span>
+      </div>
+    </div>
+    <div style="width:340px;flex:none;box-sizing:border-box;background:#fff;border-left:1px solid #E3E8E6;display:flex;flex-direction:column">
+      <div style="padding:14px 20px 0;display:flex;flex-direction:column;gap:10px">
+        <div class="rw"><button class="bt" style="flex:none;width:96px">◀ 上一个</button><span style="flex:1;text-align:center;font-size:13px">1 / 3</span><button class="bt" style="flex:none;width:96px">下一个 ▶</button></div>
+        <div style="background:#F4F6F5;border-radius:8px;padding:8px 12px;font-size:12px;line-height:1.6">自动方案 <b style="color:#0B7A70">16</b> 页 → 当前方案 <b style="color:#0B7A70">16</b> 页<br><span style="color:#51605C">当前位置已无明显优化空间。</span></div>
+        <button class="bt" style="flex:none">应用优化位置</button>
+        <span class="nt">{{note}}</span>
+        <div class="rw"><button class="bt" style="background:{{tabA.bg}};border:{{tabA.bd}};color:{{tabA.fg}};font-weight:{{tabA.fw}}">排版</button><button class="bt" style="background:{{tabB.bg}};border:{{tabB.bd}};color:{{tabB.fg}};font-weight:{{tabB.fw}}">{{shapeLabel}}</button></div>
+      </div>
+      <div style="height:340px;overflow:hidden;margin-top:6px">
+        <sc-if value="{{ isLayout }}" hint-placeholder-val="{{ true }}"><dc-import name="LayoutPanel" batch="{{ false }}" bottom="{{ false }}" h="340" hint-size="340px,340px"></dc-import></sc-if>
+        <sc-if value="{{ isShape }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:14px 20px;display:flex;flex-direction:column;gap:12px">
+            <div class="sc"><label class="rw" style="font-size:13px"><input type="checkbox" style="width:16px;height:16px;accent-color:#0B7A70">忽略纸张边框（门幅边框）</label><span class="nt">检测到纸张边框，可勾选忽略。</span></div>
+            <div class="sc"><span class="lb">图形变换</span><div class="rw"><button class="bt">90°</button><button class="bt">180°</button><button class="bt">270°</button><button class="bt" style="flex:1.5">水平镜像</button></div><button class="bt" style="flex:none;opacity:.5">还原方向</button></div>
+            <div class="sc"><span class="lb">框选区域（可选）</span><div class="rw"><button class="bt" style="flex:1.4">框选区域</button><button class="bt" style="opacity:.5">清除选区</button></div>
+              <div class="rw" style="gap:16px;font-size:13px"><label class="rw"><input type="radio" name="s" checked style="accent-color:#0B7A70">按选区边界裁剪</label><label class="rw"><input type="radio" name="s" style="accent-color:#0B7A70">整条保留</label></div><span class="nt">未框选：将排版整个图形。</span></div>
+          </div>
+        </sc-if>
+      </div>
+      <div style="flex-grow:1"></div>
+      <div style="border-top:1px solid #E3E8E6;padding:12px 20px;display:flex;flex-direction:column;gap:8px"><button style="height:42px;border-radius:10px;border:0;background:#0B7A70;color:#fff;font-size:14px;font-weight:700">确认并下一个</button><div class="rw"><button class="bt">还原为自动方案</button><button class="bt">恢复通用设置</button></div><button class="bt" style="flex:none">应用到后续所有文件</button></div>
+    </div>
+  </div>
+  <div style="height:56px;flex:none;box-sizing:border-box;background:#fff;border-top:1px solid #E3E8E6;padding:0 20px;display:flex;align-items:center;gap:12px;font-size:12px;color:#51605C"><span style="line-height:1.6">共 <b style="color:#14201E">3</b> 个文件　已确认 <b style="color:#0B7A70">0</b>　待确认 <b style="color:#14201E">3</b>　<b style="color:#B42318">失败 0</b><br>预计总页数 48 · 纸张约 5.99 ㎡ · 预计导出约 4 秒 · 每个文件导出一个 PDF · 命名：原名_纸张方向（重名自动 _2、_3）</span><div style="flex-grow:1"></div><button class="bt" style="flex:none;padding:0 16px">全部按自动方案确认</button><button style="height:36px;padding:0 20px;border-radius:8px;border:0;background:#0B7A70;color:#fff;font-size:13px;font-weight:700">批量导出</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tab":{"editor":"enum","default":"layout","options":["layout","shape"]},"$preview":{"width":1208,"height":796}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tab = this.props.tab ?? 'layout', on = { bg: '#E2F2EF', bd: '1.5px solid #0B7A70', fg: '#0B5E56', fw: '700' }, off = { bg: '#fff', bd: '1px solid #CBD5D1', fg: '#14201E', fw: '400' };
+    const files = [{ name: '2401_儿童风衣外套-110cm.plt', meta: '1351×1160 · 竖向', d: 'M10 40L30 8L84 12L78 46Z' }, { name: 'DZ231101儿童中式背心_100码.plt', meta: '443×1100 · 竖向', d: 'M34 6H56V50H34Z' }, { name: 'AQ452-L-160纸.plt', meta: '1514×1590 · 竖向', d: 'M8 8H80V48H8Z' }].map((f, i) => ({ ...f, bd: i === 0 ? '1.5px solid #0B7A70' : '1px solid #DDE4E1', bg: i === 0 ? '#E2F2EF' : '#fff' }));
+    const ds = ['M10 40L40 8L80 14L72 46Z', 'M8 12L50 6L84 30L40 48Z', 'M12 44Q40 6 80 18', 'M10 10L80 10L70 46L16 46Z'];
+    const thumbs = [{ label: '拼接效果图', d: 'M8 8H82V46H8Z' }].concat(ds.map((d, i) => ({ label: '1-' + (i + 1) + ' · 第 ' + (i + 2) + ' 页' + (i === 0 ? ' ⚠' : ''), d })));
+    return { tab, isLayout: tab === 'layout', isShape: tab === 'shape', tabA: tab === 'layout' ? on : off, tabB: tab === 'shape' ? on : off, shapeLabel: tab === 'shape' ? '图形与选区 ●' : '图形与选区',
+      note: tab === 'shape' ? '✎ 本文件图形：旋转 90° · 水平镜像。' : '本文件参数继承通用设置：A3 · 页边距 10 · 页码开启。', files, thumbs };
+  }
+}
+</script>
+</body>
+</html>

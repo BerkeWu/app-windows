@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>文件队列表格</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:860px;background:#fff;border:1px solid #DDE4E1;border-radius:12px;overflow:hidden;font-family:'Noto Sans SC',sans-serif;color:#14201E;font-size:13px">
+  <div style="display:flex;align-items:center;height:38px;padding:0 16px;gap:12px;background:#FAFBFA;border-bottom:1px solid #E3E8E6;font-size:12px;color:#51605C"><span style="width:28px">#</span><span style="width:56px">缩略图</span><span style="flex:1">文件名</span><span style="width:110px">尺寸 (mm)</span><span style="width:60px">线条数</span><span style="width:50px">页数</span><span style="width:50px">方向</span><span style="width:150px">状态</span></div>
+  <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+    <div style="display:flex;align-items:center;height:62px;padding:0 16px;gap:12px;border-bottom:1px solid #EEF2F0;background:{{r.bg}}">
+      <span style="width:28px;color:#51605C">{{r.i}}</span>
+      <span style="width:56px;height:44px;border:1px solid #DDE4E1;border-radius:4px;background:#FAFBFA;display:flex;align-items:center;justify-content:center"><svg width="44" height="32" viewBox="0 0 90 54" fill="none" stroke="#0B5E56" stroke-width="2" aria-hidden="true"><path d="{{r.d}}"/></svg></span>
+      <span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.name}}</span>
+      <span style="width:110px">{{r.size}}</span><span style="width:60px">{{r.lines}}</span><span style="width:50px">{{r.pages}}</span><span style="width:50px">{{r.dir}}</span>
+      <span style="width:150px;color:{{r.fg}};font-weight:500">{{r.status}}</span>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","default":"add","options":["add","params","auto","export"]},"$preview":{"width":860,"height":350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.stage ?? 'add';
+    const F = [['002女装外套风衣2XL.plt', '1618 × 1165', 2404, 43, 19, '竖向', 'M8 10L40 6L82 14L70 48L14 46Z'], ['2401_儿童风衣外套-110cm.plt', '1351 × 1160', 1238, 36, 16, '竖向', 'M10 40L30 8L84 12L78 46Z'], ['AQ452-L-160纸.plt', '1514 × 1590', 6714, 49, 25, '竖向', 'M8 8H80V48H8Z'], ['DZ231101儿童中式背心__100码_纸宽门幅110cm_.plt', '443 × 1100', 591, 13, 7, '竖向', 'M34 6H56V50H34Z'], ['DZ231101儿童中式背心__140码_纸宽门幅75cm_.plt', '1111 × 720', 598, 17, 9, '横向', 'M6 14H84V42H6Z']];
+    const rows = F.map((f, k) => {
+      let status = '● 已解析', fg = '#51605C', pages = '≈' + f[3], dir = '—';
+      if (st === 'auto') { status = '○ 待确认'; pages = String(f[4]); dir = f[5]; }
+      if (st === 'export') { pages = String(f[4]); dir = f[5]; status = k < 3 ? '✔ 完成' : k === 3 ? '▶ 导出中 58%' : '▶ 排队中…'; fg = k < 3 ? '#0B5E56' : '#1D3F94'; }
+      const selected = st === 'add' && (k === 1 || k === 3);
+      return { i: k + 1, name: f[0], size: f[1], lines: f[2], pages, dir, status, fg, d: f[6], bg: selected ? '#E2F2EF' : (k % 2 ? '#FAFBFA' : '#fff') };
+    });
+    return { rows };
+  }
+}
+</script>
+</body>
+</html>

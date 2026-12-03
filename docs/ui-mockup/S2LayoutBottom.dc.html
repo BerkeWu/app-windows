@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>单文件 排版设置（下半）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;display:flex;overflow:hidden;background:#F4F6F5;font-family:'Noto Sans SC',sans-serif;color:#14201E">
+  <dc-import name="Sidebar" active="plt2pdf" hint-size="232px,900px"></dc-import>
+  <div style="flex-grow:1;display:flex;flex-direction:column;min-width:0">
+    <dc-import name="TitleBar" crumb="PLT → PDF 排版" page="单文件 · 排版设置" hint-size="1208px,40px"></dc-import>
+    <dc-import name="HeaderBar" mode="single" step="2" title="002女装外套风衣2XL.plt" sub="1617.5 × 1165.0 mm · 线条 2404 条" tag="单文件模式" hint-size="1208px,64px"></dc-import>
+    <div style="display:flex;flex-grow:1;min-height:0">
+      <div style="width:340px;background:#fff;border-right:1px solid #E3E8E6;display:flex;flex-direction:column;flex:none">
+        <dc-import name="LayoutPanel" batch="{{ false }}" single="{{ true }}" bottom="{{ true }}" hint-size="340px,724px"></dc-import>
+        <div style="flex-grow:1;border-top:1px solid #E3E8E6;padding:0 20px;display:flex;align-items:center;gap:10px"><button style="height:42px;padding:0 18px;border-radius:10px;background:#fff;border:1px solid #CBD5D1;font-size:14px;color:#14201E">上一步</button><button style="flex:1;height:42px;border-radius:10px;border:0;background:#0B7A70;color:#fff;font-size:14px;font-weight:700">下一步：预览导出</button></div>
+      </div>
+      <div style="flex-grow:1;position:relative;background:#E9EEEC;display:flex;align-items:center;justify-content:center;min-width:0">
+        <dc-import name="Pattern" grid="{{ true }}" hint-size="480px,560px"></dc-import>
+        <div style="position:absolute;left:20px;bottom:20px;background:#fff;border:1px solid #CFE3DF;border-radius:10px;padding:10px 14px;font-size:13px;color:#0B5E56;max-width:420px;line-height:1.6">共 <b>16 页</b>（4×4）· 另含拼接效果图 1 页<br><span style="color:#51605C">校准框：⚠ 四个角均与图形冲突，已画在右下角，请留意。</span></div>
+        <div style="position:absolute;right:20px;top:16px;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #DDE4E1;border-radius:8px;padding:4px 8px;font-size:13px;color:#51605C"><span>拖拽移动图形 · 方向键微调</span><button style="height:28px;padding:0 10px;border-radius:6px;background:transparent;border:0;color:#0B7A70;font-weight:500">适应窗口</button><button style="height:28px;padding:0 10px;border-radius:6px;background:transparent;border:0;color:#14201E">100%</button></div>
+        <span style="position:absolute;right:20px;bottom:20px;font-size:12px;color:#51605C;background:#fff;border-radius:6px;padding:4px 10px">X 612.4  Y 380.2 mm</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

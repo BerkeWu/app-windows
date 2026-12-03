@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>水印处理 添加文件</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+.lb{font-size:12px;color:#51605C;font-weight:500}
+.nt{font-size:12px;color:#51605C;line-height:1.6}
+.bt{flex:1;height:36px;border-radius:8px;background:#fff;border:1px solid #CBD5D1;font-size:13px;color:#14201E;padding:0 8px}
+.pri{height:42px;border-radius:10px;border:0;background:#0B7A70;color:#fff;font-size:14px;font-weight:700}
+.rw{display:flex;gap:8px;align-items:center}
+.sp{height:32px;border:1px solid #CBD5D1;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:13px;box-sizing:border-box;background:#fff}
+.tab{flex:1;height:34px;border-radius:8px;font-size:13px;border:1px solid #CBD5D1;background:#fff}
+.tab.on{background:#E2F2EF;border:1.5px solid #0B7A70;color:#0B5E56;font-weight:700}
+.th{display:flex;align-items:center;height:38px;padding:0 16px;gap:12px;background:#FAFBFA;border-bottom:1px solid #E3E8E6;font-size:12px;color:#51605C}
+.tr{display:flex;align-items:center;height:48px;padding:0 16px;gap:12px;border-bottom:1px solid #EEF2F0;font-size:13px}
+.ck{width:16px;height:16px;accent-color:#0B7A70;flex:none}
+.tag{font-size:11px;border-radius:4px;padding:2px 8px;white-space:nowrap}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;display:flex;overflow:hidden;background:#F4F6F5;font-family:'Noto Sans SC',sans-serif;color:#14201E">
+  <dc-import name="Sidebar" active="wm" hint-size="232px,900px"></dc-import>
+  <div style="flex-grow:1;display:flex;flex-direction:column;min-width:0">
+    <dc-import name="TitleBar" crumb="水印处理" page="1 添加文件" hint-size="1208px,40px"></dc-import>
+    <dc-import name="HeaderBar" mode="wm" step="1" title="添加文件" sub="批量去除 PDF / PLT 纸样上的水印：同一类水印只需设置一次。" tag="一次最多 20 个" hint-size="1208px,64px"></dc-import>
+        <div style="display:flex;flex-grow:1;min-height:0">
+      <div style="width:300px;box-sizing:border-box;background:#fff;border-right:1px solid #E3E8E6;padding:20px;display:flex;flex-direction:column;gap:12px">
+        <span class="lb">添加文件</span>
+        <button class="pri" style="height:44px">选择文件…</button>
+        <button class="bt" style="flex:none;height:40px;border-radius:10px;font-size:14px">选择文件夹…</button>
+        <span class="nt">也可以把同一类水印的多个 PDF / PLT 或整个文件夹拖进窗口。一次最多 20 个，文件只在本机处理，原件不会被改动。</span>
+        <div style="height:1px;background:#EEF2F0"></div>
+        <span class="lb">队列操作</span>
+        <button class="bt" style="flex:none;color:#B42318;border-color:#E8B4AE" title="移除所有文件和已设置的配方，重新开始（不会删除磁盘上的任何文件）">清除队列</button>
+        <span class="nt">移除所有文件和已设置的配方，重新开始。磁盘上的文件不会被删除；处理中不可用。</span>
+        <div style="flex-grow:1"></div>
+        <span class="nt">已选 4 个文件 · 分 3 组</span>
+        <button class="pri" style="height:44px;font-size:15px">下一步：审阅与配方 →</button>
+      </div>
+      <div style="flex-grow:1;min-width:0;padding:24px 28px;display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:14px;font-weight:700">文件队列（6 / 上限 20）</span>
+        <div style="background:#fff;border:1px solid #DDE4E1;border-radius:12px;overflow:hidden">
+          <div class="th"><span style="width:16px"></span><span style="width:20px">#</span><span style="flex:1">文件名</span><span style="width:44px">类型</span><span style="width:56px">页数</span><span style="width:250px">水印类型 / 分组</span><span style="width:60px">吻合度</span><span style="width:80px">状态</span></div>
+          <div class="tr" style="background:#fff"><input class="ck" type="checkbox" checked aria-label="勾选"><span style="width:20px;color:#51605C">1</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">样例A_叠加对象水印.pdf</span><span style="width:44px;color:#51605C">PDF</span><span style="width:56px">10 页</span><span style="width:250px"><span class="tag" style="background:#E2F2EF;color:#0B5E56">组 1 · 叠加对象水印</span></span><span style="width:60px;color:#51605C">98</span><span style="width:80px;font-weight:500;color:#0B5E56">✔ 已分析</span></div><div class="tr" style="background:#FAFBFA"><input class="ck" type="checkbox" checked aria-label="勾选"><span style="width:20px;color:#51605C">2</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">样例C_斜铺文字水印.pdf</span><span style="width:44px;color:#51605C">PDF</span><span style="width:56px">8 页</span><span style="width:250px"><span class="tag" style="background:#E6EDFB;color:#1D3F94">组 2 · 斜铺文字+联系方式</span></span><span style="width:60px;color:#51605C">92</span><span style="width:80px;font-weight:500;color:#1D3F94">✔ 已分析</span></div><div class="tr" style="background:#fff"><input class="ck" type="checkbox" checked aria-label="勾选"><span style="width:20px;color:#51605C">3</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">样例D_斜铺文字水印.pdf</span><span style="width:44px;color:#51605C">PDF</span><span style="width:56px">8 页</span><span style="width:250px"><span class="tag" style="background:#E6EDFB;color:#1D3F94">组 2 · 斜铺文字+联系方式</span></span><span style="width:60px;color:#51605C">90</span><span style="width:80px;font-weight:500;color:#1D3F94">✔ 已分析</span></div><div class="tr" style="background:#FAFBFA"><input class="ck" type="checkbox" checked aria-label="勾选"><span style="width:20px;color:#51605C">4</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">样例B_店铺信息栏.pdf</span><span style="width:44px;color:#51605C">PDF</span><span style="width:56px">6 页</span><span style="width:250px"><span class="tag" style="background:#FFF1DC;color:#8A4300">组 3 · 同层店铺信息栏</span></span><span style="width:60px;color:#51605C">78</span><span style="width:80px;font-weight:500;color:#8A4300">需确认</span></div><div class="tr" style="background:#fff"><input class="ck" type="checkbox"  aria-label="勾选"><span style="width:20px;color:#51605C">5</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">样例E_整页位图.pdf</span><span style="width:44px;color:#51605C">PDF</span><span style="width:56px">4 页</span><span style="width:250px"><span class="tag" style="background:#FBE4E1;color:#B42318">图片水印，无法安全去除</span></span><span style="width:60px;color:#51605C">—</span><span style="width:80px;font-weight:500;color:#B42318">不可处理</span></div><div class="tr" style="background:#FAFBFA"><input class="ck" type="checkbox"  aria-label="勾选"><span style="width:20px;color:#51605C">6</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">小红叶_女装外套.plt</span><span style="width:44px;color:#51605C">PLT</span><span style="width:56px">单页</span><span style="width:250px"><span class="tag" style="background:#EEF2F0;color:#51605C">PLT · 线条字（用框选图形去除）</span></span><span style="width:60px;color:#51605C">—</span><span style="width:80px;font-weight:500;color:#51605C">手动</span></div>
+        </div>
+        <span class="nt">系统会按水印的类型、位置和样式自动分组，同组文件共用一套设置。吻合度 = 该文件的水印与配方吻合的程度；低于 85 的文件处理后会标为「需确认」。<br>PLT 文件：去除线条画出的字（如“小红叶”）——默认不处理，勾选后到「审阅与配方」里框选图形。图片水印已和线条合成为图片，硬去除会损伤纸样，只提示不处理。</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

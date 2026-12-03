@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>工作台</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;border:0;cursor:pointer}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;display:flex;overflow:hidden;background:#F4F6F5;font-family:'Noto Sans SC',sans-serif;color:#14201E">
+  <dc-import name="Sidebar" active="home" hint-size="232px,900px"></dc-import>
+  <div style="flex-grow:1;display:flex;flex-direction:column;min-width:0">
+    <dc-import name="TitleBar" crumb="好样格式转换" page="工作台" hint-size="1208px,40px"></dc-import>
+    <div style="padding:32px 40px;display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h1 style="margin:0;font-size:28px;font-weight:700">想转换什么？</h1>
+        <span style="font-size:14px;color:#51605C">在 PLT 与 PDF 之间转换纸样：排版成可打印的 PDF，或把拼接打印的 PDF 还原成 1:1 的 PLT。</span>
+      </div>
+      <div style="display:flex;gap:20px">
+        <div style="flex:1;background:#fff;border:1px solid #DDE4E1;border-radius:14px;padding:24px;display:flex;gap:20px;align-items:center">
+          <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+            <span style="font-size:12px;color:#0B7A70;font-weight:700;letter-spacing:.04em">PLT → PDF</span>
+            <span style="font-size:20px;font-weight:700">多规格排版</span>
+            <span style="font-size:13px;color:#51605C;line-height:1.6">A0 / A3 / A4 自动分页，生成拼接对位标记、页码与 5×5 cm 校准框，最省纸方向一键选择。选 1 个文件走单文件流程，选多个或文件夹自动走批量流程。</span>
+            <div style="display:flex;gap:10px;margin-top:6px"><button style="height:40px;padding:0 20px;border-radius:8px;background:#0B7A70;color:#fff;font-size:14px;font-weight:500">选择 PLT 文件…</button><button style="height:40px;padding:0 16px;border-radius:8px;background:#fff;border:1px solid #CBD5D1;color:#14201E;font-size:14px">添加文件夹…</button></div>
+          </div>
+          <svg width="150" height="150" viewBox="0 0 150 150" fill="none" aria-hidden="true"><rect x="8" y="8" width="134" height="134" rx="10" fill="#F1F6F5"/><path d="M40 30l50-6 14 18 6 70-70 4z" stroke="#0B5E56" stroke-width="2.4" fill="#fff"/><path d="M48 40l40-4 10 14 5 56-52 3z" stroke="#0B7A70" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M75 8v134M8 75h134" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="5 4"/></svg>
+        </div>
+        <div style="flex:1;background:#fff;border:1px solid #0B7A70;box-shadow:0 0 0 3px #E2F2EF;border-radius:14px;padding:24px;display:flex;gap:20px;align-items:center">
+          <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;gap:8px;align-items:center"><span style="font-size:12px;color:#0B7A70;font-weight:700;letter-spacing:.04em">PDF → PLT</span><span style="font-size:11px;background:#FFF1DC;color:#8A4300;border-radius:4px;padding:1px 6px;font-weight:700">新功能</span></div>
+            <span style="font-size:20px;font-weight:700">纸样还原</span>
+            <span style="font-size:13px;color:#51605C;line-height:1.6">读取拼接打印的 PDF，按页面上的“行-列”编号自动拼回完整纸样，清掉页码、边框与测试框后输出 1:1 PLT。</span>
+            <div style="display:flex;gap:10px;margin-top:6px"><button style="height:40px;padding:0 20px;border-radius:8px;background:#0B7A70;color:#fff;font-size:14px;font-weight:500">导入 PDF</button><button style="height:40px;padding:0 16px;border-radius:8px;background:#fff;border:1px solid #CBD5D1;color:#14201E;font-size:14px">了解识别规则</button></div>
+          </div>
+          <svg width="150" height="150" viewBox="0 0 150 150" fill="none" aria-hidden="true"><rect x="8" y="8" width="134" height="134" rx="10" fill="#F1F6F5"/><rect x="20" y="22" width="52" height="52" fill="#fff" stroke="#9FB2AD"/><rect x="78" y="22" width="52" height="52" fill="#fff" stroke="#9FB2AD"/><rect x="20" y="80" width="52" height="48" fill="#fff" stroke="#9FB2AD"/><rect x="78" y="80" width="52" height="48" fill="#fff" stroke="#9FB2AD" stroke-dasharray="4 3"/><path d="M34 62l20-28 26 8 20 24-14 40-34-4z" stroke="#0B5E56" stroke-width="2.4" fill="none"/></svg>
+        </div>
+      </div>
+      <div style="display:flex;gap:20px">
+        <div style="flex:1;background:#fff;border:1px solid #DDE4E1;border-radius:14px;padding:18px 24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;color:#0B7A70;font-weight:700;letter-spacing:.04em">水印处理</span><span style="font-size:17px;font-weight:700">批量去水印（PDF / PLT）</span><span style="font-size:13px;color:#51605C;line-height:1.6">同一类水印设置一次，整批套用；支持指定文字、框选线条字，处理后核对线条数，不覆盖原件。</span><div style="display:flex;gap:10px;margin-top:4px"><button style="height:36px;padding:0 16px;border-radius:8px;background:#0B7A70;color:#fff;border:0;font-size:13px;font-weight:500">选择文件…</button><button style="height:36px;padding:0 16px;border-radius:8px;background:#fff;border:1px solid #CBD5D1;color:#14201E;font-size:13px;font-weight:400">选择文件夹…</button></div></div>
+        <div style="flex:1;background:#fff;border:1px solid #DDE4E1;border-radius:14px;padding:18px 24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;color:#0B7A70;font-weight:700;letter-spacing:.04em">添加水印</span><span style="font-size:17px;font-weight:700">给 PDF 加自己的水印</span><span style="font-size:13px;color:#51605C;line-height:1.6">矢量轮廓写入页面内容，WPS / Acrobat 的「删除水印」识别不到；字体、颜色、角度、密度可调。</span><div style="display:flex;gap:10px;margin-top:4px"><button style="height:36px;padding:0 16px;border-radius:8px;background:#0B7A70;color:#fff;border:0;font-size:13px;font-weight:500">添加文件…</button></div></div>
+      </div>
+      <div style="border:1.5px dashed #9FB2AD;border-radius:12px;height:96px;display:flex;align-items:center;justify-content:center;gap:12px;color:#51605C;font-size:14px;background:#FAFBFA">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#51605C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+        把 .plt 或 .pdf 文件拖到这里，软件会自动判断走哪条流程
+      </div>
+      <div style="display:flex;gap:20px;align-items:flex-start">
+        <div style="flex:1;background:#fff;border:1px solid #DDE4E1;border-radius:14px;padding:20px 24px;display:flex;flex-direction:column;gap:10px">
+          <span style="font-size:15px;font-weight:700">自动判断规则</span>
+          <span style="font-size:13px;color:#51605C;line-height:1.7">PLT → PDF：选 1 个文件进入单文件三步；选 2 个及以上或文件夹进入批量五步。PDF → PLT：导入 PDF 后按导入识别、拼接核对、导出三步完成。</span>
+        </div>
+        <div style="flex:1;background:#fff;border:1px solid #DDE4E1;border-radius:14px;padding:20px 24px;display:flex;flex-direction:column;gap:10px">
+          <span style="font-size:15px;font-weight:700">打印小贴士</span>
+          <span style="font-size:13px;color:#51605C;line-height:1.7">打印 PDF 时请选择“实际大小 / 100%”，不要选“适应页面”。首页的 5×5 cm 校准框用来核对比例。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = { bg: '#E2F2EF', fg: '#0B5E56' }, b = { bg: '#E6EDFB', fg: '#1D3F94' };
+    return {};
+  }
+}
+</script>
+</body>
+</html>

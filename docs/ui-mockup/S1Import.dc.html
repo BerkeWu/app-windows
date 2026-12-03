@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>单文件 导入</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+.lb{font-size:12px;color:#51605C;font-weight:500}
+.nt{font-size:12px;color:#51605C;line-height:1.6}
+.bt{flex:1;height:34px;border-radius:8px;background:#fff;border:1px solid #CBD5D1;font-size:13px;color:#14201E;padding:0 6px}
+.sc{display:flex;flex-direction:column;gap:8px}
+.rw{display:flex;gap:8px;align-items:center}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;display:flex;overflow:hidden;background:#F4F6F5;font-family:'Noto Sans SC',sans-serif;color:#14201E">
+  <dc-import name="Sidebar" active="plt2pdf" hint-size="232px,900px"></dc-import>
+  <div style="flex-grow:1;display:flex;flex-direction:column;min-width:0">
+    <dc-import name="TitleBar" crumb="PLT → PDF 排版" page="单文件 · 导入" hint-size="1208px,40px"></dc-import>
+    <dc-import name="HeaderBar" mode="single" step="1" title="002女装外套风衣2XL.plt" sub="1617.5 × 1165.0 mm · 线条 2404 条" tag="单文件模式" hint-size="1208px,64px"></dc-import>
+    <div style="display:flex;flex-grow:1;min-height:0">
+      <div style="width:300px;box-sizing:border-box;background:#fff;border-right:1px solid #E3E8E6;padding:20px;display:flex;flex-direction:column;gap:16px">
+        <div class="sc"><button style="height:44px;border-radius:10px;border:0;background:#0B7A70;color:#fff;font-size:14px;font-weight:700">选择 PLT 文件…</button><span class="nt">也可以把 .plt 文件拖到窗口任意位置。扩展名不区分大小写，支持中文和空格路径。</span></div>
+        <div style="background:#F4F6F5;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.7"><b>002女装外套风衣2XL.plt</b><br>大小 338.7 KB<br>物理尺寸 1617.5 × 1165.0 mm<br>线条 2404 条 · 线段 18048 · 总长 96.70 m</div>
+        <div class="sc"><label class="rw" style="font-size:13px"><input type="checkbox" style="width:16px;height:16px;accent-color:#0B7A70">忽略纸张边框（门幅边框）</label><span class="nt">已检测到纸张边框，勾选后移除。</span></div>
+        <div class="sc"><span class="lb">图形变换</span><div class="rw"><button class="bt">90°</button><button class="bt">180°</button><button class="bt">270°</button><button class="bt" style="flex:1.6">水平镜像</button></div><button class="bt" style="flex:none;height:34px;opacity:.5">还原方向</button><span class="nt" style="color:#8A4300">图形方向已变更：旋转 / 镜像会改变布纹方向，请确认后再输出。</span></div>
+        <div class="sc"><span class="lb">框选区域（可选）</span><div class="rw"><button class="bt" style="flex:1.4">框选区域</button><button class="bt" style="opacity:.5">清除选区</button></div>
+          <label class="rw" style="font-size:13px"><input type="radio" name="sel" checked style="accent-color:#0B7A70">按选区边界裁剪</label><label class="rw" style="font-size:13px"><input type="radio" name="sel" style="accent-color:#0B7A70">整条保留</label><span class="nt">未框选：将排版整个图形。</span></div>
+        <div style="flex-grow:1"></div>
+        <button style="height:44px;border-radius:10px;border:0;background:#0B7A70;color:#fff;font-size:15px;font-weight:700">下一步：排版设置</button>
+      </div>
+      <div style="flex-grow:1;position:relative;background:#E9EEEC;display:flex;align-items:center;justify-content:center;min-width:0">
+        <dc-import name="Pattern" grid="{{ false }}" hint-size="480px,560px"></dc-import>
+        <div style="position:absolute;right:20px;top:16px;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #DDE4E1;border-radius:8px;padding:4px 8px;font-size:13px;color:#51605C"><span>滚轮缩放 · 右键平移</span><button style="height:28px;padding:0 10px;border-radius:6px;background:transparent;border:0;color:#0B7A70;font-weight:500">适应窗口</button><button style="height:28px;padding:0 10px;border-radius:6px;background:transparent;border:0;color:#14201E">100%</button></div>
+        <span style="position:absolute;left:20px;bottom:16px;font-size:12px;color:#51605C;background:#fff;border-radius:6px;padding:4px 10px">X 612.4  Y 380.2 mm</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

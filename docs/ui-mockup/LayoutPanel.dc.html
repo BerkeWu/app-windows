@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>排版参数面板</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.lb{font-size:12px;color:#51605C;font-weight:500}
+.nt{font-size:12px;color:#51605C;line-height:1.6}
+.sc{display:flex;flex-direction:column;gap:8px}
+.rw{display:flex;gap:8px;align-items:center}
+.bt{flex:1;height:34px;border-radius:8px;background:#fff;border:1px solid #CBD5D1;font:inherit;font-size:13px;color:#14201E;padding:0 6px;cursor:pointer}
+.on{background:#E2F2EF;border:1.5px solid #0B7A70;color:#0B5E56;font-weight:700}
+.sel{height:34px;border:1px solid #CBD5D1;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:13px}
+.sp{background:#F4F6F5;height:32px;border:1px solid #CBD5D1;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:13px;width:92px;box-sizing:border-box;flex:none}
+.tg{width:38px;height:22px;border-radius:11px;position:relative;background:#B8C4C0;flex:none}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:8px;background:#fff}
+.tg.t1{background:#0B7A70}
+.tg.t1::after{left:19px}
+.dv{height:1px;background:#EEF2F0;flex:none}
+.sw{width:26px;height:26px;border-radius:13px;flex:none;box-sizing:border-box}
+</style>
+</helmet>
+<div style="width:340px;height:{{h}}px;background:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:{{jc}};font-family:'Noto Sans SC',sans-serif;color:#14201E">
+<div style="flex:none;box-sizing:border-box;padding:20px;display:flex;flex-direction:column;gap:16px">
+  <sc-if value="{{ batch }}" hint-placeholder-val="{{ false }}">
+    <div class="sc"><span class="lb">批量选项（应用于全部文件）</span>
+      <div class="sel"><span>校准框：每个文件第一页</span><span aria-hidden="true">▾</span></div>
+      <div class="rw"><span style="flex:1;font-size:13px">页码旁附加文件名（≤<b>20</b> 字）</span><span class="tg t1"></span></div>
+      <div class="sel"><span>初始位置：左上对齐</span><span aria-hidden="true">▾</span></div>
+      <span class="lb" style="margin-top:4px">参数模板</span>
+      <div class="sel"><span>载入模板…</span><span aria-hidden="true">▾</span></div>
+      <div class="rw"><button class="bt">保存当前参数…</button><button class="bt">删除模板</button></div></div>
+    <div class="dv"></div>
+  </sc-if>
+  <div class="sc"><span class="lb">纸张尺寸</span><div class="rw"><button class="bt">A0</button><button class="bt">A3</button><button class="bt on">A4</button></div><span class="nt">A4 · 210×297 mm，1:1 实际尺寸输出</span></div>
+  <div class="sc"><span class="lb">纸张方向</span><div class="rw"><button class="bt">竖向</button><button class="bt on">横向</button></div>
+    <label class="rw" style="font-size:13px"><input type="checkbox" checked style="width:16px;height:16px;accent-color:#0B7A70">自动选择最省纸方向</label><span class="nt">竖向 45 页 / 横向 42 页</span></div>
+  <div class="sc"><div class="rw"><span class="lb" style="flex:1">页边距（拼接框离纸边距离）</span><span class="sp" style="background:#F4F6F5"><span>10 mm</span><span aria-hidden="true" style="color:#51605C;font-size:10px">⇅</span></span></div>
+    <span class="nt">蓝色虚线框就是页边距线，框外、到纸张边缘之间都印纸样内容。相邻两页把虚线框叠合，框外内容就与邻页刚好重合；每个框角只有一个“+”定位点。0 mm 不代表物理零边距，请用校准框校准。</span></div>
+  <div class="dv"></div>
+  <div class="sc"><div class="rw"><span style="flex:1;font-size:13px;font-weight:500">单页输出</span><span class="tg"></span></div><span class="nt">开启后整个图形输出为一页（页面 = 图形 + 2×边距），纸张与方向置灰；不输出页码和对位标记。</span></div>
+  <div class="sc"><div class="rw"><span style="flex:1;font-size:13px;font-weight:500">页码与标识</span><span class="tg t1"></span></div><span class="nt">页码为大号加粗、带边框、80% 透明度。横向纸张在每页左上角，竖向纸张在底部中间。</span></div>
+  <sc-if value="{{ single }}" hint-placeholder-val="{{ true }}"><div class="rw"><span style="flex:1;font-size:13px;font-weight:500">页码旁附加文件名（≤<b>20</b> 字）</span><span class="tg"></span></div></sc-if>
+  <div class="sc"><div class="rw"><span style="flex:1;font-size:13px;font-weight:500">水印 / 标识</span><span style="font-size:11px;color:#8A4300;background:#FFF1DC;border-radius:4px;padding:2px 8px">固定文字 · 始终输出</span></div>
+    <div style="background:#F4F6F5;border-radius:8px;padding:8px 12px;font-size:12px;line-height:1.7"><span class="nt">顶部居中（可在导出页修改）</span><br><b>好样纸样plt转换器</b><br><span class="nt">底部居中</span><br><b>打印时，打印比例请选择「按实际」或「100%」</b></div>
+    <span class="nt">位于页边距内侧安全区；竖向时页码在上、底部水印在下，互不重叠。单页输出时仍保留。</span></div>
+  <div class="sc"><div class="rw"><span style="flex:1;font-size:13px;font-weight:500">拼接对位标记</span><span class="tg t1"></span></div><span class="nt">拼接框的四条虚线贯穿整页，每个框角一个“+”。颜色：</span>
+    <div class="rw" style="gap:10px"><sc-for list="{{alignColors}}" as="c" hint-placeholder-count="6"><span class="sw" style="background:{{c.bg}};border:{{c.bd}}"></span></sc-for></div></div>
+  <div class="dv"></div>
+  <div class="sc"><span class="lb">纸样线条颜色</span>
+    <div class="rw" style="gap:10px"><sc-for list="{{lineColors}}" as="c" hint-placeholder-count="7"><span class="sw" style="background:{{c.bg}};border:{{c.bd}};font-size:11px;font-weight:700;color:#14201E;display:flex;align-items:center;justify-content:center">{{c.t}}</span></sc-for></div></div>
+  <div class="rw"><span class="lb" style="flex:1">线宽</span><span class="sp"><span>0.10 mm</span><span aria-hidden="true" style="color:#51605C;font-size:10px">⇅</span></span></div>
+  <div class="dv"></div>
+  <div class="sc"><div class="rw"><span style="flex:1;font-size:13px;font-weight:500">校准框（仅第 1 页）</span><span class="tg t1"></span></div>
+    <div class="rw"><span class="nt" style="flex:1">校准框边长（默认 5 cm）</span><span class="sp"><span>5 cm</span><span aria-hidden="true" style="color:#51605C;font-size:10px">⇅</span></span></div></div>
+  <div class="rw"><span style="flex:1;font-size:13px;font-weight:500">添加拼接效果图（PDF 最后一页）</span><span class="tg t1"></span></div>
+  <div class="rw"><span style="flex:1;font-size:13px;font-weight:500">输出空白页</span><span class="tg"></span></div>
+  <span class="nt">纸样最外圈（不与其他页拼接的一侧）始终不依赖蓝线外的安全区，打印机不可打印边距不会丢内容；没有关闭入口。</span>
+  <div class="sc"><div class="rw"><span style="flex:1;font-size:13px;font-weight:500">导出矢量 PDF（高级）</span><span class="tg"></span></div><span class="nt">默认关闭：按 300dpi 栅格化导出，打印清晰度不受影响，但无法被逆向转回可编辑的矢量纸样。仅绘图仪直连打印等需要真矢量路径时才打开。</span></div>
+  <div class="dv"></div>
+  <div class="sc"><span class="lb">图形位置（mm）</span>
+    <div class="rw"><span class="nt">X</span><span class="sp" style="flex:1;width:auto"><span>0.0</span><span aria-hidden="true" style="color:#51605C;font-size:10px">⇅</span></span><span class="nt">Y</span><span class="sp" style="flex:1;width:auto"><span>0.0</span><span aria-hidden="true" style="color:#51605C;font-size:10px">⇅</span></span></div>
+    <div class="rw"><button class="bt">左上对齐</button><button class="bt">居中</button><button class="bt">自动优化</button></div>
+    <span class="nt">拖拽画布上的图形、方向键微调（1 mm，Shift 为 10 mm）。</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"batch":{"editor":"boolean","default":false},"bottom":{"editor":"boolean","default":false},"single":{"editor":"boolean","default":false},"$preview":{"width":340,"height":724}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ring = (c, on) => ({ bg: c, bd: on ? '2px solid #0B7A70' : '1px solid #CBD5D1' });
+    const al = ['#2563EB', '#111827', '#DC2626', '#16A34A', '#7C3AED'].map((c, i) => ring(c, i === 0));
+    al.push({ bg: 'conic-gradient(#DC2626,#F59E0B,#16A34A,#2563EB,#7C3AED,#DC2626)', bd: '1px solid #CBD5D1' });
+    const ln = [{ bg: '#fff', bd: '2px solid #0B7A70', t: '原' }].concat(['#111827', '#DC2626', '#2563EB', '#16A34A', '#7C3AED'].map((c) => ({ ...ring(c, false), t: '' })));
+    ln.push({ bg: 'conic-gradient(#DC2626,#F59E0B,#16A34A,#2563EB,#7C3AED,#DC2626)', bd: '1px solid #CBD5D1', t: '' });
+    return { h: +(this.props.h ?? 724), batch: !!this.props.batch, single: !!this.props.single, jc: this.props.bottom ? 'flex-end' : 'flex-start', alignColors: al, lineColors: ln };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>PDF 转 PLT 导出</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;border:0;cursor:pointer}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;display:flex;overflow:hidden;background:#F4F6F5;font-family:'Noto Sans SC',sans-serif;color:#14201E">
+  <dc-import name="Sidebar" active="pdf2plt" hint-size="232px,900px"></dc-import>
+  <div style="flex-grow:1;display:flex;flex-direction:column;min-width:0">
+    <dc-import name="TitleBar" crumb="PDF → PLT 还原" page="导出 PLT" hint-size="1208px,40px"></dc-import>
+    <div style="height:64px;box-sizing:border-box;padding:0 28px;display:flex;align-items:center;gap:16px;background:#fff;border-bottom:1px solid #E3E8E6">
+      <div style="display:flex;flex-direction:column;min-width:0"><span style="font-size:15px;font-weight:700">导出 PLT</span><span style="font-size:12px;color:#51605C">确认文件名与保存位置</span></div>
+      <div style="flex-grow:1"></div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+        <span style="display:flex;align-items:center;gap:6px;color:#51605C"><span style="width:22px;height:22px;border-radius:11px;background:#0B7A70;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center">✓</span>导入识别</span>
+        <span style="width:28px;height:1px;background:#0B7A70"></span>
+        <span style="display:flex;align-items:center;gap:6px;color:#51605C"><span style="width:22px;height:22px;border-radius:11px;background:#0B7A70;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center">✓</span>拼接核对</span>
+        <span style="width:28px;height:1px;background:#0B7A70"></span>
+        <span style="display:flex;align-items:center;gap:6px;font-weight:700"><span style="width:22px;height:22px;border-radius:11px;background:#14201E;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center">3</span>导出 PLT</span>
+      </div>
+    </div>
+    <div style="flex-grow:1;display:flex;align-items:flex-start;justify-content:center;padding:40px 28px">
+      <div style="width:960px;display:flex;gap:24px">
+        <div style="width:380px;background:#fff;border:1px solid #DDE4E1;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px">
+          <div style="height:380px;background:#E9EEEC;border-radius:10px;display:flex;align-items:center;justify-content:center"><svg width="190" height="340" viewBox="0 0 560 640" fill="none" stroke="#0B5E56" stroke-width="3" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="560" height="640" fill="#fff" stroke="none"/><path d="M50 70L200 46Q250 80 262 138L280 380Q175 396 70 386L58 218Q50 140 50 70Z"/><path d="M310 58L462 80Q484 170 472 380Q388 398 302 386Q314 230 310 58Z"/><path d="M70 436Q185 414 280 442L254 596Q160 612 92 596Z"/><path d="M322 460L486 436L498 470L334 504Z"/></svg></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#51605C">成品尺寸</span><b>271 × 1169 mm</b></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#51605C">线条数量</span><b>4,214 条</b></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#51605C">参与拼接</span><b>9 页（补空白 3 处）</b></div>
+        </div>
+        <div style="flex:1;background:#fff;border:1px solid #DDE4E1;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;flex-direction:column;gap:8px"><label for="fn" style="font-size:12px;color:#51605C;font-weight:500">文件名</label>
+            <div style="display:flex;align-items:center;border:1px solid #CBD5D1;border-radius:8px;height:40px;padding:0 12px;gap:6px"><input id="fn" value="好样纸样_女士休闲外套_M码_转换_2026-12-03_0148" style="flex:1;border:0;outline:0;font:inherit;font-size:13px;min-width:0;background:transparent"><span style="font-size:13px;color:#51605C">.plt</span></div>
+            <span style="font-size:12px;color:#51605C">后缀使用本机当前日期和时间；重名时自动加 _2、_3，不会覆盖。</span></div>
+          <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;color:#51605C;font-weight:500">保存位置</span>
+            <div style="display:flex;gap:8px"><div style="flex:1;border:1px solid #CBD5D1;border-radius:8px;height:40px;padding:0 12px;display:flex;align-items:center;font-size:13px;color:#14201E">D:\纸样\转换结果</div><button style="height:40px;padding:0 16px;border-radius:8px;background:#fff;border:1px solid #CBD5D1;font-size:13px">浏览…</button></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;color:#51605C;font-weight:500">输出内容</span>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px"><input type="checkbox" checked style="width:16px;height:16px;accent-color:#0B7A70">PLT 文件（HP-GL，1 单位 = 0.025 mm）</label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px"><input type="checkbox" style="width:16px;height:16px;accent-color:#0B7A70">同时生成对照预览图（PNG）</label></div>
+          <div style="flex-grow:1"></div>
+          <div style="display:flex;gap:10px"><button style="height:44px;padding:0 20px;border-radius:10px;background:#fff;border:1px solid #CBD5D1;font-size:14px">上一步</button><button style="flex:1;height:44px;border-radius:10px;background:#0B7A70;color:#fff;font-size:15px;font-weight:700">导出 PLT</button></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin:0 28px 24px;align-self:center;width:960px;box-sizing:border-box;background:#E2F2EF;border:1px solid #BFE0DA;border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;font-size:13px;color:#0B5E56"><span style="width:20px;height:20px;border-radius:10px;background:#0B7A70;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center">✓</span>导出完成：好样纸样_女士休闲外套_M码_转换_2026-12-03_0148.plt<div style="flex-grow:1"></div><button style="background:transparent;color:#0B5E56;font-size:13px;font-weight:700;text-decoration:underline">打开所在文件夹</button></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
