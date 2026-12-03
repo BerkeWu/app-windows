@@ -48,11 +48,16 @@ struct State {
     bool sameSelectionAs(const State& o) const { return hasSel == o.hasSel && sel == o.sel && selClip == o.selClip; }
 };
 
+// 页眉文字（每页顶部居中的固定文字）。不属于「每个任务的参数」：改一次永久有效，直到下次修改（由 MainWindow 存取 QSettings）。
+inline QString defaultHeaderMark() { return QString::fromUtf8("好样纸样plt转换器"); }
+inline QString& headerMarkRef() { static QString v = defaultHeaderMark(); return v; }
+
 inline layout::Params toParams(const State& s) {
     layout::Params p;
     p.paper = layout::paperByName(s.paper.toStdString());
     p.orient = s.landscape ? layout::Orient::Landscape : layout::Orient::Portrait;
     p.margin = s.margin;
+    p.topMark = headerMarkRef().toStdString();
     p.offX = s.offX;
     p.offY = s.offY;
     p.singlePage = s.singlePage;

@@ -251,11 +251,10 @@ MainWindow::MainWindow() {
     loadPool_.setMaxThreadCount(1);
     sessionTimer_.setInterval(30000);  // PRD 4.6: auto-save the batch session every 30 s
     connect(&sessionTimer_, &QTimer::timeout, this, &MainWindow::saveSession);
-    sessionTimer_.start();
     exportTick_.setInterval(400);
     connect(&exportTick_, &QTimer::timeout, this, &MainWindow::exportTick);
     loadTemplates();
-    QTimer::singleShot(400, this, &MainWindow::offerRestore);
+    clearSession();   // 启动时也确保没有上次遗留的会话
     canvas_->setEmptyHint(tr("把 .plt 文件拖到这里\n或点击左侧「选择 PLT 文件」（Ctrl+O）"));
     syncUi();
     goStep(0);
@@ -292,6 +291,12 @@ QWidget* MainWindow::buildTopBar() {
     connect(bu_.modeBatch, &QPushButton::clicked, this, [this] { setBatchMode(true); });
     ml->addWidget(bu_.modeSingle);
     ml->addWidget(bu_.modeBatch);
+#ifdef PLT_WITH_P2P
+    modeP2p_ = new QPushButton(tr("PDF→PLT 还原"));
+    modeP2p_->setToolTip(tr("把拼接打印的 PDF 还原成 1:1 的 PLT"));
+    connect(modeP2p_, &QPushButton::clicked, this, [this] { showPdf2Plt(true); });
+    ml->addWidget(modeP2p_);
+#endif
 #ifdef PLT_WITH_WM
     modeWm_ = new QPushButton(tr("水印处理"));
     modeWm_->setToolTip(tr("去除 / 批量去除 PDF 纸样上的水印"));
@@ -664,6 +669,7 @@ QWidget* MainWindow::buildExportPanel() {
     nameLbl_->setTextInteractionFlags(Qt::TextSelectableByMouse);
     l->addWidget(nameLbl_);
     l->addWidget(noteLabel(tr("PDF 为 1:1 实际尺寸，打印时请选择【实际大小 / 100%】，切勿选择【适应页面】。")));
+    l->addWidget(buildHeaderMarkRow());
 #ifdef PLT_WITH_WM
     l->addWidget(sectionLabel(tr("水印")));
     stampOnExport_ = new QCheckBox(tr("导出时添加水印"));
@@ -1588,46 +1594,43 @@ void MainWindow::showExportDone(const QString& out, bool alreadyStamped) {
 
 // ---------------------------------------------------------------- settings / lifecycle
 
+// 每次启动 / 新任务：全部参数恢复默认，不再沿用上一次（只有「页眉文字」长期保存）。
 void MainWindow::loadSettings() {
     QSettings q("HaoyangPattern", "PltConverter");
-    State n;
-    n.paper = q.value("paper", n.paper).toString();
-    if (!kPapers.contains(n.paper)) n.paper = "A4";
-    // v3: 页边距 0 / 重叠区 10 / 线宽 0.1 / 校准框 5 cm became the defaults; values saved by older versions are not carried over
-    // v4: 页边距与重叠区合并为一个参数（默认 10 mm）；v3 及更早保存的页边距/重叠区同样不沿用
-    const bool v3 = q.value("settingsVersion", 1).toInt() >= 3;
-    const bool v4 = q.value("settingsVersion", 1).toInt() >= 4;
-    if (v4) n.margin = std::clamp(q.value("margin", n.margin).toDouble(), 0.0, 30.0);
-    n.pageNumbers = q.value("pageNumbers", n.pageNumbers).toBool();
-    n.calibBox = q.value("calibBox", n.calibBox).toBool();
-    n.alignMarks = q.value("alignMarks", n.alignMarks).toBool();
-    const bool v2 = q.value("settingsVersion", 1).toInt() >= 2;   // v1 stored 「拼接效果图」 = off as a side effect; the default is now on
-    if (v2) n.overview = q.value("overview", n.overview).toBool();
-    if (v3) n.calibCm = q.value("calibCm", n.calibCm).toDouble();
-    if (v3) n.lineWidth = q.value("lineWidth", n.lineWidth).toDouble();
-    n.origColor = q.value("origColor", n.origColor).toBool();
-    n.alignColor = QColor(q.value("alignColor", n.alignColor.name()).toString());
-    if (!n.alignColor.isValid()) n.alignColor = QColor("#2563EB");
-    n.color = QColor(q.value("color", n.color.name()).toString());
-    if (!n.color.isValid()) n.color = Qt::black;
-    s_ = n;
+    s_ = State();
+    headerMarkRef() = q.contains("headerMark") ? q.value("headerMark").toString() : defaultHeaderMark();
 }
 
 void MainWindow::saveSettings() {
-    if (batch_ && bstep_ != 1) return;  // per-file parameters are not the user's defaults
+    // 参数不再保存；页眉文字在修改时即时保存（见 setHeaderMark）
+}
+
+void MainWindow::setHeaderMark(const QString& text) {
+    if (headerMarkRef() == text) return;
+    headerMarkRef() = text;
     QSettings q("HaoyangPattern", "PltConverter");
-    q.setValue("settingsVersion", 4);
-    q.setValue("paper", s_.paper);
-    q.setValue("alignColor", s_.alignColor.name());
-    q.setValue("margin", s_.margin);
-    q.setValue("pageNumbers", s_.pageNumbers);
-    q.setValue("calibBox", s_.calibBox);
-    q.setValue("alignMarks", s_.alignMarks);
-    q.setValue("overview", s_.overview);
-    q.setValue("calibCm", s_.calibCm);
-    q.setValue("lineWidth", s_.lineWidth);
-    q.setValue("origColor", s_.origColor);
-    q.setValue("color", s_.color.name());
+    q.setValue("headerMark", text);
+    if (raw_ && !batch_) planTimer_.start();   // 单文件：预览缩略图里的页眉同步刷新
+}
+
+QWidget* MainWindow::buildHeaderMarkRow() {
+    auto* w = new QWidget;
+    auto* v = new QVBoxLayout(w);
+    v->setContentsMargins(0, 0, 0, 0);
+    v->setSpacing(6);
+    v->addWidget(sectionLabel(tr("页眉文字")));
+    {   // the export panels are built before loadSettings(): read the saved text here as well
+        QSettings q("HaoyangPattern", "PltConverter");
+        headerMarkRef() = q.contains("headerMark") ? q.value("headerMark").toString() : defaultHeaderMark();
+    }
+    auto* edit = new QLineEdit(headerMarkRef());
+    edit->setToolTip(tr("留空 = 不印页眉"));   // 不用占位文字：现有测试靠占位文字找「页码范围」输入框
+    auto* reset = plainButton(tr("恢复默认"));
+    v->addWidget(rowOf(edit, reset));
+    v->addWidget(noteLabel(tr("每页顶部居中。改一次长期有效，直到你下次修改；只改顶部，底部提示语不变。")));
+    connect(edit, &QLineEdit::editingFinished, this, [this, edit] { setHeaderMark(edit->text()); });
+    connect(reset, &QPushButton::clicked, this, [this, edit] { edit->setText(defaultHeaderMark()); setHeaderMark(defaultHeaderMark()); });
+    return w;
 }
 
 void MainWindow::closeEvent(QCloseEvent* e) {
@@ -1642,8 +1645,7 @@ void MainWindow::closeEvent(QCloseEvent* e) {
         QTimer::singleShot(8000, &loop, &QEventLoop::quit);
         loop.exec();
     }
-    saveSession();
-    saveSettings();
+    clearSession();   // 关闭软件后清空任务队列：不留会话文件，下次启动是空队列
     QMainWindow::closeEvent(e);
 }
 
@@ -1688,4 +1690,28 @@ StampPanel* MainWindow::stampPanel() { return nullptr; }
 void MainWindow::showStamp(bool) {}
 bool MainWindow::stampVisible() const { return false; }
 bool MainWindow::watermarkVisible() const { return false; }
+#endif
+
+// ============================================================================ PDF -> PLT mode
+
+#ifdef PLT_WITH_P2P
+#include "Pdf2PltPage.h"
+Pdf2PltPage* MainWindow::pdf2pltPage() {
+    if (!p2pPage_) {
+        p2pPage_ = new Pdf2PltPage;
+        rootStack_->addWidget(p2pPage_);
+        connect(p2pPage_, &Pdf2PltPage::leaveRequested, this, [this] { showPdf2Plt(false); });
+        connect(p2pPage_, &Pdf2PltPage::convertRequested, this, [this](const QString& plt) { showPdf2Plt(false); setBatchMode(false); loadFile(plt); });
+    }
+    return p2pPage_;
+}
+void MainWindow::showPdf2Plt(bool on) {
+    if (on) rootStack_->setCurrentWidget(pdf2pltPage());
+    else rootStack_->setCurrentIndex(0);
+}
+bool MainWindow::pdf2pltVisible() const { return p2pPage_ && rootStack_->currentWidget() == p2pPage_; }
+#else
+Pdf2PltPage* MainWindow::pdf2pltPage() { return nullptr; }
+void MainWindow::showPdf2Plt(bool) {}
+bool MainWindow::pdf2pltVisible() const { return false; }
 #endif

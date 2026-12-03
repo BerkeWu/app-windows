@@ -440,6 +440,7 @@ QWidget* MainWindow::buildBatchExportPanel() {
     l->addWidget(bu_.expOpen);
     l->addWidget(bu_.expCsv);
     l->addWidget(bu_.expRetry);
+    l->addWidget(buildHeaderMarkRow());
     l->addWidget(sectionLabel(tr("水印")));
     bu_.stampOnExport = new QCheckBox(tr("导出时添加水印（每个文件导出后直接加好）"));
     bu_.stampSettingsBtn = plainButton(tr("水印设置…"));

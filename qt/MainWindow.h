@@ -39,6 +39,7 @@ class QHBoxLayout;
 class ToggleSwitch;
 class WatermarkPanel;
 class StampPanel;
+class Pdf2PltPage;
 
 struct PageMeta {
     int row = -1, col = -1;
@@ -149,6 +150,10 @@ public:
     void showStamp(bool on);
     bool stampVisible() const;
     StampPanel* stampPanel();
+    // ---- PDF → PLT 还原 (C++ port of the PDF->PLT core) ----
+    void showPdf2Plt(bool on);
+    bool pdf2pltVisible() const;
+    Pdf2PltPage* pdf2pltPage();
     bool batchMode() const { return batch_; }
     void goBatchStep(int step);                          // 0 添加文件, 1 通用参数, 2 自动排版, 3 逐一预览, 4 批量导出
     void addBatchFiles(const QStringList& paths);        // files and/or folders
@@ -184,6 +189,8 @@ private:
     QPushButton* modeWm_ = nullptr;
     StampPanel* stampPanel_ = nullptr;
     QPushButton* modeStamp_ = nullptr;
+    QPushButton* modeP2p_ = nullptr;
+    Pdf2PltPage* p2pPage_ = nullptr;
     // construction
     QWidget* buildTopBar();
     QWidget* buildImportPanel();
@@ -281,6 +288,8 @@ private:
     QVector<int> checkedPages() const;
     void applyPageRange();
     void updateSelCount();
+    QWidget* buildHeaderMarkRow();      // 页眉文字编辑行（单文件与批量导出页共用）
+    void setHeaderMark(const QString& text);
     void loadSettings();
     void saveSettings();
 
