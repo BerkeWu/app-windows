@@ -40,6 +40,7 @@ class ToggleSwitch;
 class WatermarkPanel;
 class StampPanel;
 class Pdf2PltPage;
+class Workbench;
 
 struct PageMeta {
     int row = -1, col = -1;
@@ -154,6 +155,15 @@ public:
     void showPdf2Plt(bool on);
     bool pdf2pltVisible() const;
     Pdf2PltPage* pdf2pltPage();
+    // ---- shell: left navigation + 工作台 (home); returning home starts a new task ----
+    void setHeaderMark(const QString& text);          // 页眉文字：改一次永久有效（QSettings），不受「新任务」重置影响
+    void showHome();
+    bool homeVisible() const;
+    bool hasTask() const;
+    bool newTask();                                   // clear the queue, reset every parameter to its default
+    void goHome();                                    // asks first when there is work in progress
+    void openPltFiles(const QStringList& paths);      // 1 file → single flow, 2+ files / a folder → batch flow
+    void handleDropped(const QStringList& paths);
     bool batchMode() const { return batch_; }
     void goBatchStep(int step);                          // 0 添加文件, 1 通用参数, 2 自动排版, 3 逐一预览, 4 批量导出
     void addBatchFiles(const QStringList& paths);        // files and/or folders
@@ -190,6 +200,13 @@ private:
     StampPanel* stampPanel_ = nullptr;
     QPushButton* modeStamp_ = nullptr;
     QPushButton* modeP2p_ = nullptr;
+    Workbench* wb_ = nullptr;
+    QPushButton* nav_[5] = {nullptr, nullptr, nullptr, nullptr, nullptr};
+    QWidget* buildSidebar();
+    QWidget* wrapShell(QWidget* content);
+    void updateSidebar();
+    QWidget* wmPanelWidget() const;
+    QWidget* stampWidget() const;
     Pdf2PltPage* p2pPage_ = nullptr;
     // construction
     QWidget* buildTopBar();
@@ -289,7 +306,6 @@ private:
     void applyPageRange();
     void updateSelCount();
     QWidget* buildHeaderMarkRow();      // 页眉文字编辑行（单文件与批量导出页共用）
-    void setHeaderMark(const QString& text);
     void loadSettings();
     void saveSettings();
 

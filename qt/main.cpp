@@ -1,3 +1,4 @@
+#include <QIcon>
 #include <QApplication>
 #include <QDir>
 #include <QTimer>
@@ -74,6 +75,7 @@ int main(int argc, char** argv) {
     QApplication app(argc, argv);
     app.setApplicationName("PLT Converter");
     app.setOrganizationName("HaoyangPattern");
+    app.setWindowIcon(QIcon(":/icon.png"));
     MainWindow w;
     w.show();
     const QStringList args = app.arguments();
@@ -96,6 +98,8 @@ int main(int argc, char** argv) {
         });
     } else if (args.size() > 1 && args[1].endsWith(".plt", Qt::CaseInsensitive)) {
         QTimer::singleShot(0, [&w, f = args[1]] { w.loadFile(f); });
+    } else if (args.size() == 1) {
+        w.showHome();   // normal start: the 工作台
     }
     return app.exec();
 }

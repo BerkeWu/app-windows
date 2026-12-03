@@ -223,7 +223,7 @@ MainWindow::MainWindow() {
     root->addWidget(buildBatchBottomBar());
     rootStack_ = new QStackedWidget;
     rootStack_->addWidget(central);
-    setCentralWidget(rootStack_);
+    setCentralWidget(wrapShell(rootStack_));
     applyStyle();
     batchChrome();
 
@@ -307,6 +307,7 @@ QWidget* MainWindow::buildTopBar() {
     connect(modeStamp_, &QPushButton::clicked, this, [this] { showStamp(true); });
     ml->addWidget(modeStamp_);
 #endif
+    mode->hide();   // single / batch / 水印 / 加水印 are now chosen from the left navigation and the automatic file judgement
     l->addWidget(mode);
     return top;
 }
@@ -1373,8 +1374,8 @@ void MainWindow::goStep(int step) {
 
 void MainWindow::chooseFile() {
     if (batch_) { batchAddDialog(false); return; }
-    const QString f = QFileDialog::getOpenFileName(this, tr("选择 PLT 文件"), path_.isEmpty() ? QString() : QFileInfo(path_).absolutePath(), tr("PLT 文件 (*.plt *.PLT);;所有文件 (*)"));
-    if (!f.isEmpty()) loadFile(f);
+    const QStringList f = QFileDialog::getOpenFileNames(this, tr("选择 PLT 文件（1 个走单文件，多个走批量）"), path_.isEmpty() ? QString() : QFileInfo(path_).absolutePath(), tr("PLT 文件 (*.plt *.PLT);;所有文件 (*)"));
+    if (!f.isEmpty()) openPltFiles(f);
 }
 
 void MainWindow::dragEnterEvent(QDragEnterEvent* e) {
@@ -1382,22 +1383,11 @@ void MainWindow::dragEnterEvent(QDragEnterEvent* e) {
 }
 
 void MainWindow::dropEvent(QDropEvent* e) {
-    if (batch_) {
-        QStringList all;
-        for (const QUrl& u : e->mimeData()->urls()) if (u.isLocalFile()) all << u.toLocalFile();
-        addBatchFiles(all);
-        return;
-    }
-    QStringList plts;
-    int other = 0;
-    for (const QUrl& u : e->mimeData()->urls()) {
-        if (!u.isLocalFile()) continue;
-        const QString f = u.toLocalFile();
-        if (f.endsWith(".plt", Qt::CaseInsensitive)) plts << f; else ++other;
-    }
-    if (plts.isEmpty()) { QMessageBox::warning(this, tr("无法导入"), tr("仅支持 .plt 文件（已忽略 %1 个其他文件）。").arg(other)); return; }
-    if (plts.size() > 1) QMessageBox::information(this, tr("提示"), tr("单文件模式一次只处理一个文件，已导入第一个：%1。\n多个文件请使用「批量转换」（开发中）。").arg(QFileInfo(plts[0]).fileName()));
-    loadFile(plts[0]);
+    QStringList all;
+    for (const QUrl& u : e->mimeData()->urls()) if (u.isLocalFile()) all << u.toLocalFile();
+    if (all.isEmpty()) return;
+    if (batch_ && rootStack_->currentIndex() == 0) { addBatchFiles(all); return; }
+    handleDropped(all);   // 1 PLT → single flow, 2+ PLT / folder → batch flow, PDF → asks which tool
 }
 
 void MainWindow::loadFile(const QString& path) {
