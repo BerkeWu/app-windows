@@ -14,7 +14,22 @@
 #include "BatchCore.h"
 #include <QWheelEvent>
 #include <cmath>
+#ifdef _WIN32
+#include <windows.h>
+#else
 #include <sys/resource.h>
+#endif
+// process CPU seconds (user+system), portable
+static double hfProcessCpuSeconds() {
+#ifdef _WIN32
+    FILETIME c, e, k, u; GetProcessTimes(GetCurrentProcess(), &c, &e, &k, &u);
+    auto t = [](FILETIME f) { return ((double)(((unsigned long long)f.dwHighDateTime << 32) | f.dwLowDateTime)) / 1e7; };
+    return t(k) + t(u);
+#else
+    struct rusage ru; getrusage(RUSAGE_SELF, &ru);
+    return ru.ru_utime.tv_sec + ru.ru_utime.tv_usec / 1e6 + ru.ru_stime.tv_sec + ru.ru_stime.tv_usec / 1e6;
+#endif
+}
 
 #include "DrawView.h"
 #include "MainWindow.h"
@@ -512,7 +527,7 @@ private slots:
         waitIdle(*p, 120000);
         p->goStep(1);
         for (int g = 0; g < p->groupCount(); ++g) { p->selectGroup(g); waitIdle(*p, 120000); }
-        auto cpu = [] { struct rusage ru; getrusage(RUSAGE_SELF, &ru); return ru.ru_utime.tv_sec + ru.ru_utime.tv_usec / 1e6 + ru.ru_stime.tv_sec + ru.ru_stime.tv_usec / 1e6; };
+        auto cpu = [] { return hfProcessCpuSeconds(); };
         const double c0 = cpu();
         QTest::qWait(4000);
         const double used = cpu() - c0;
@@ -530,7 +545,7 @@ private slots:
     void pltToPdfStaysResponsive() {
         const QString pltDir = QString::fromLocal8Bit(qgetenv("PLT_DATA"));
         if (pltDir.isEmpty()) QSKIP("PLT_DATA not set");
-        auto cpu = [] { struct rusage ru; getrusage(RUSAGE_SELF, &ru); return ru.ru_utime.tv_sec + ru.ru_utime.tv_usec / 1e6 + ru.ru_stime.tv_sec + ru.ru_stime.tv_usec / 1e6; };
+        auto cpu = [] { return hfProcessCpuSeconds(); };
         QFile::remove(batchSessionPath());
         struct Cleanup { ~Cleanup() { QFile::remove(batchSessionPath()); } } cleanup;   // never leave a session behind (it would pop a restore dialog in the next test)
         // main-thread stall monitor
