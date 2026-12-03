@@ -1,0 +1,9 @@
+[submodule "modules/plt2pdf-core"]
+	path = modules/plt2pdf-core
+	url = ../plt2pdf-core
+[submodule "modules/watermark-core"]
+	path = modules/watermark-core
+	url = ../watermark-core
+[submodule "modules/pdf2plt-core"]
+	path = modules/pdf2plt-core
+	url = ../pdf2plt-core
