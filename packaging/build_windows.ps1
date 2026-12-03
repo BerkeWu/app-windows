@@ -17,9 +17,13 @@ Set-Location $root
 $tc = @()
 if ($VcpkgRoot) { $tc = @("-DCMAKE_TOOLCHAIN_FILE=$VcpkgRoot\scripts\buildsystems\vcpkg.cmake", "-DVCPKG_TARGET_TRIPLET=x64-windows") }
 cmake -S . -B build -G $Generator -A x64 "-DCMAKE_PREFIX_PATH=$QtDir" @tc
+if ($LASTEXITCODE -ne 0) { throw "cmake 配置失败（退出码 $LASTEXITCODE），见上面的日志" }
 cmake --build build --config Release
+if ($LASTEXITCODE -ne 0) { throw "编译失败（退出码 $LASTEXITCODE），见上面的日志" }
+if (-not (Test-Path build\Release\plt_gui.exe)) { throw "没有生成 build\Release\plt_gui.exe：Qt Widgets/Concurrent 未找到？见上面 cmake 日志" }
 # 核心测试（含中文路径用例）；界面测试依赖 poppler 的 pdfinfo，Windows 上跳过
 ctest --test-dir build -C Release -R "core|wm" --output-on-failure
+if ($LASTEXITCODE -ne 0) { throw "核心测试失败" }
 
 $deploy = Join-Path $root "dist\app"
 if (Test-Path $deploy) { Remove-Item $deploy -Recurse -Force }
@@ -33,6 +37,7 @@ if (Test-Path build\Release\pdfwm.exe) {
   Copy-Item packaging\watermark_drop.bat $deploy
 } else { Write-Warning "未编译 pdfwm（缺少 QPDF），安装包不含去水印功能" }
 & "$QtDir\bin\windeployqt.exe" --release --no-translations --no-opengl-sw (Join-Path $deploy "plt_gui.exe")
+if ($LASTEXITCODE -ne 0) { throw "windeployqt 失败" }
 
 $zip = Join-Path $root "dist\HaoyangConverter-portable-$Version.zip"
 if (Test-Path $zip) { Remove-Item $zip }

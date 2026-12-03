@@ -8,12 +8,23 @@ jobs:
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          # the feature modules are separate repos (relative submodule URLs); if they are private, add a PAT with read access as the secret MODULES_TOKEN
+          token: ${{ secrets.MODULES_TOKEN || github.token }}
+      - name: Check feature modules
+        shell: pwsh
+        run: |
+          foreach ($m in 'plt2pdf-core','watermark-core','pdf2plt-core') {
+            if (-not (Test-Path "modules/$m/CMakeLists.txt")) { Write-Error "modules/$m is empty: the submodule was not checked out (does the repo $m exist next to this one, and can the token read it?)" }
+          }
       - uses: jurplel/install-qt-action@v4
         with:
           version: '6.6.3'
           host: windows
           target: desktop
           arch: win64_msvc2019_64
+          modules: qtpdf
           cache: true
       - name: Install QPDF (vcpkg)
         shell: pwsh

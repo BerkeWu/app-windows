@@ -22,7 +22,7 @@ set(PLT_WM_TEST_DATA "${PLT_MODULES_DIR}/watermark-core/tests/data_wm")
 # The Qt shell includes "../core/xxx.h" and "wm/wm.h": both resolve through the include directories exported by the modules.
 
 # Qt6 exporter smoke test (QPdfWriter, CJK font embedding)
-find_package(Qt6 COMPONENTS Core Gui Widgets Concurrent Pdf QUIET)
+find_package(Qt6 COMPONENTS Core Gui Widgets Concurrent QUIET OPTIONAL_COMPONENTS Pdf)   # Qt6::Pdf only enables the PDF->PLT page; the app builds without it
 if(Qt6_FOUND)
   set(CMAKE_AUTOMOC ON)
   set(CMAKE_AUTORCC ON)
